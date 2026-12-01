@@ -58,6 +58,7 @@ background:rgba(11,19,34,.97);border-bottom:1px solid var(--border);position:sti
 .cs-top-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 .cs-btn-audio,.cs-btn-card{min-height:29px;padding:0 11px;border-radius:9px;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px}
 .cs-btn-audio{background:#ff6b61;color:#fff}.cs-btn-card{background:#132238;border:1px solid #2a4566;color:#c1dcff}
+.cs-btn-card.disabled{background:#0e1726;border-color:#1e2f44;color:#6b7f99;opacity:.55;pointer-events:none;user-select:none;cursor:default}
 .cs-btn-audio svg,.cs-btn-card svg{width:12px;height:12px;fill:currentColor}
 .cs-note{font-size:12px;font-weight:750;color:#d8e4f3;overflow-wrap:anywhere}
 .cs-teams-wrapper{display:flex;flex-direction:column;gap:8px;border-top:1px solid #ffffff12;padding-top:10px}
@@ -155,9 +156,9 @@ background:rgba(11,19,34,.97);border-bottom:1px solid var(--border);position:sti
           <svg><use href="#icon-headphone"/></svg>
           <span>Audio</span>
         </a>
-        <a href="go:card" class="cs-btn-card">
+        <span class="cs-btn-card disabled" aria-disabled="true">
           <span>Scorecard</span>
-        </a>
+        </span>
       </div>
     </div>
     <div class="cs-note" id="cNote">India vs Sri Lanka · 1st ODI · 13 Dec, 2PM IST</div>
