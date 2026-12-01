@@ -47,9 +47,7 @@ background:rgba(11,19,34,.97);border-bottom:1px solid var(--border);position:sti
 .form-textarea{resize:vertical;min-height:90px}
 .form-submit-btn{width:100%;background:var(--primary);color:#201306;border:0;border-radius:12px;padding:12px;font-weight:900;font-size:13px;cursor:pointer}
 .form-status{margin-top:9px;font-size:12px;text-align:center;display:none}
-.top-ad{width:100%;padding:12px 14px 6px;display:flex;justify-content:center}
-.top-ad img{width:100%;max-width:420px;aspect-ratio:320/100;object-fit:cover;border-radius:15px;border:1px solid var(--border);display:block}
-.cricket-strip-container{padding:8px 14px 6px;display:flex;justify-content:center}
+.cricket-strip-container{padding:12px 14px 6px;display:flex;justify-content:center}
 .cricket-card{width:100%;max-width:520px;min-width:0;background:linear-gradient(145deg,#172943,#101a2a 72%);border:1px solid #29415e;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:11px;box-shadow:0 8px 22px #0002}
 .cs-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .cs-status-tag{font-size:9px;letter-spacing:.7px;font-weight:900;padding:5px 8px;border-radius:7px;background:#172b43;border:1px solid #345274;color:#9dc8ff;display:inline-flex;align-items:center;gap:5px}
@@ -123,17 +121,11 @@ background:rgba(11,19,34,.97);border-bottom:1px solid var(--border);position:sti
     <circle cx="30" cy="30" r="6.5" fill="none" stroke="#000080" stroke-width="1.6"/>
     <circle cx="30" cy="30" r="1.5" fill="#000080"/>
   </symbol>
-  <symbol id="flag-nz" viewBox="0 0 60 60">
-    <rect width="60" height="60" fill="#00247D"/>
-    <path d="M0 0h30v24H0z" fill="#012169"/>
-    <path d="M0 0l30 24M30 0L0 24" stroke="#FFF" stroke-width="4"/>
-    <path d="M0 0l30 24M30 0L0 24" stroke="#C8102E" stroke-width="2"/>
-    <path d="M15 0v24M0 12h30" stroke="#FFF" stroke-width="6"/>
-    <path d="M15 0v24M0 12h30" stroke="#C8102E" stroke-width="3.5"/>
-    <polygon points="44,12 45.3,15 48.5,15 46,17 47,20 44,18.2 41,20 42,17 39.5,15 42.7,15" fill="#CC142B"/>
-    <polygon points="44,36 45.3,39 48.5,39 46,41 47,44 44,42.2 41,44 42,41 39.5,39 42.7,39" fill="#CC142B"/>
-    <polygon points="35,24 36.1,26.5 38.8,26.5 36.7,28.1 37.5,30.6 35,29.1 32.5,30.6 33.3,28.1 31.2,26.5 33.9,26.5" fill="#CC142B"/>
-    <polygon points="52,25 53,27.2 55.4,27.2 53.5,28.6 54.2,30.8 52,29.5 49.8,30.8 50.5,28.6 48.6,27.2 51,27.2" fill="#CC142B"/>
+  <symbol id="flag-sl" viewBox="0 0 60 60">
+    <rect width="60" height="60" fill="#FFB81C"/>
+    <rect x="4" y="4" width="12" height="52" fill="#00534E"/>
+    <rect x="16" y="4" width="12" height="52" fill="#EB7400"/>
+    <rect x="31" y="4" width="25" height="52" fill="#8D153A"/>
   </symbol>
 </svg>
 
@@ -153,18 +145,11 @@ background:rgba(11,19,34,.97);border-bottom:1px solid var(--border);position:sti
   </div>
 </header>
 
-<!-- AD BANNER -->
-<a href="go:COMM">
-  <div class="top-ad">
-    <img src="https://ik.imagekit.io/sqt8ptw1k/India%20Tour%20of%20New%20Zealand%202026.webp?updatedAt=1792594688014" alt="AIR Banner" width="320" height="100" loading="lazy" decoding="async">
-  </div>
-</a>
-
 <!-- CRICKET STRIP -->
 <div class="cricket-strip-container">
   <div class="cricket-card" id="cricketCard">
     <div class="cs-top-row">
-      <span class="cs-status-tag live" id="cStatus"><span class="live-dot"></span> LIVE</span>
+      <span class="cs-status-tag" id="cStatus">UPCOMING</span>
       <div class="cs-top-actions">
         <a href="go:COMM" class="cs-btn-audio">
           <svg><use href="#icon-headphone"/></svg>
@@ -175,19 +160,19 @@ background:rgba(11,19,34,.97);border-bottom:1px solid var(--border);position:sti
         </a>
       </div>
     </div>
-    <div class="cs-note" id="cNote">New Zealand vs India · 2nd Test</div>
+    <div class="cs-note" id="cNote">India vs Sri Lanka · 1st ODI · 13 Dec, 2PM IST</div>
     <div class="cs-teams-wrapper">
       <div class="cs-team-line">
         <div class="cs-team-left">
-          <svg class="cs-flag" id="cFlagA" aria-label="New Zealand"><use href="#flag-nz"/></svg>
-          <span class="cs-team-name" id="cNameA">New Zealand</span>
+          <svg class="cs-flag" id="cFlagA" aria-label="India"><use href="#flag-ind"/></svg>
+          <span class="cs-team-name" id="cNameA">India</span>
         </div>
         <div class="cs-team-score-right" id="cScoreA">Yet to bat</div>
       </div>
       <div class="cs-team-line">
         <div class="cs-team-left">
-          <svg class="cs-flag" id="cFlagB" aria-label="India"><use href="#flag-ind"/></svg>
-          <span class="cs-team-name" id="cNameB">India</span>
+          <svg class="cs-flag" id="cFlagB" aria-label="Sri Lanka"><use href="#flag-sl"/></svg>
+          <span class="cs-team-name" id="cNameB">Sri Lanka</span>
         </div>
         <div class="cs-team-score-right" id="cScoreB">Yet to bat</div>
       </div>
@@ -391,7 +376,17 @@ if (sForm) {
   });
 }
 
-// CRICKET SCORE ENGINE — New Zealand vs India, 2nd Test (id=98450)
+// MANUAL MATCH DATA (Set enabled: false when live API data is ready)
+const MANUAL_CRICKET_MATCH = {
+  enabled: true,
+  statusType: "upcoming", // "live" | "stumps" | "break" | "completed" | "upcoming"
+  statusText: "UPCOMING",
+  note: "India vs Sri Lanka · 1st ODI · 13 Dec, 2PM IST",
+  teamA: { name: "India", score: "Yet to bat" },
+  teamB: { name: "Sri Lanka", score: "Yet to bat" }
+};
+
+// CRICKET SCORE ENGINE — India vs Sri Lanka, 1st ODI, 13 Dec, 2PM IST
 const CRICKET_API = "https://bdcr.aminurmarch.workers.dev/?id=98450";
 
 function formatTeamScore(score) {
@@ -439,15 +434,65 @@ function setTeamFlag(flagEl, team, fallbackName) {
     flagEl.setAttribute("aria-label", fallbackName || "India");
     return;
   }
-  if (identity.includes("new zealand") || /(^|\s)(nz|nzl)(\s|$)/.test(identity)) {
-    flagEl.innerHTML = '<use href="#flag-nz"/>';
-    flagEl.setAttribute("aria-label", fallbackName || "New Zealand");
+  if (identity.includes("sri lanka") || /(^|\s)(sl|sri|lk)(\s|$)/.test(identity)) {
+    flagEl.innerHTML = '<use href="#flag-sl"/>';
+    flagEl.setAttribute("aria-label", fallbackName || "Sri Lanka");
     return;
   }
   flagEl.innerHTML = "";
 }
 
+function renderCricketCard({ nameA, nameB, teamAObj = null, teamBObj = null, scoreA, scoreB, note, statusType, statusText }) {
+  document.getElementById("cNameA").textContent = nameA;
+  document.getElementById("cNameB").textContent = nameB;
+
+  setTeamFlag(document.getElementById("cFlagA"), teamAObj, nameA);
+  setTeamFlag(document.getElementById("cFlagB"), teamBObj, nameB);
+
+  const elSA = document.getElementById("cScoreA");
+  const elSB = document.getElementById("cScoreB");
+  elSA.textContent = scoreA;
+  elSB.textContent = scoreB;
+
+  elSA.style.color = scoreA === "Yet to bat" ? "var(--muted)" : "var(--primary)";
+  elSB.style.color = scoreB === "Yet to bat" ? "var(--muted)" : "var(--primary)";
+
+  document.getElementById("cNote").textContent = note;
+
+  const tag = document.getElementById("cStatus");
+  if (statusType === "completed") {
+    tag.className = "cs-status-tag completed";
+    tag.textContent = statusText || "COMPLETED";
+  } else if (statusType === "stumps" || statusType === "break") {
+    tag.className = "cs-status-tag stumps";
+    tag.textContent = statusText || (statusType === "stumps" ? "STUMPS" : "BREAK");
+  } else if (statusType === "live") {
+    tag.className = "cs-status-tag live";
+    tag.innerHTML = `<span class="live-dot"></span> ${statusText || "LIVE"}`;
+  } else {
+    tag.className = "cs-status-tag";
+    tag.textContent = statusText || "UPCOMING";
+  }
+}
+
+function applyManualMatchData() {
+  if (!MANUAL_CRICKET_MATCH?.enabled) return false;
+  const m = MANUAL_CRICKET_MATCH;
+  renderCricketCard({
+    nameA: m.teamA?.name || "India",
+    nameB: m.teamB?.name || "Sri Lanka",
+    scoreA: m.teamA?.score || "Yet to bat",
+    scoreB: m.teamB?.score || "Yet to bat",
+    note: m.note || "India vs Sri Lanka · 1st ODI · 13 Dec, 2PM IST",
+    statusType: m.statusType || "upcoming",
+    statusText: m.statusText || "UPCOMING"
+  });
+  return true;
+}
+
 async function fetchMatchScore() {
+  if (applyManualMatchData()) return;
+
   try {
     const res = await fetch(CRICKET_API, { cache: "no-store" });
     if (!res.ok) throw new Error(`Cricket API HTTP ${res.status}`);
@@ -464,8 +509,8 @@ async function fetchMatchScore() {
     const teamsArr = Array.isArray(d.teams) ? d.teams : null;
     const teamsObj = (!teamsArr && d.teams && typeof d.teams === "object") ? d.teams : null;
 
-    let nameA = "New Zealand";
-    let nameB = "India";
+    let nameA = "India";
+    let nameB = "Sri Lanka";
     let teamAObj = null;
     let teamBObj = null;
     let scoreA = "Yet to bat";
@@ -481,8 +526,8 @@ async function fetchMatchScore() {
 
       teamAObj = firstT;
       teamBObj = secondT;
-      nameA = firstT?.title || firstT?.abbr || "New Zealand";
-      nameB = secondT?.title || secondT?.abbr || "India";
+      nameA = firstT?.title || firstT?.abbr || "India";
+      nameB = secondT?.title || secondT?.abbr || "Sri Lanka";
 
       const parseFullScore = (t, isBattingNow) => {
         if (t?.scores && String(t.scores).trim() !== "") {
@@ -515,25 +560,12 @@ async function fetchMatchScore() {
       scoreA = battingFirst === "a" ? sA : sB;
       scoreB = battingFirst === "a" ? sB : sA;
 
-      nameA = teamAObj.shortName || teamAObj.name || "New Zealand";
-      nameB = teamBObj.shortName || teamBObj.name || "India";
+      nameA = teamAObj.shortName || teamAObj.name || "India";
+      nameB = teamBObj.shortName || teamBObj.name || "Sri Lanka";
+    } else {
+      throw new Error("No teams data in API response");
     }
 
-    document.getElementById("cNameA").textContent = nameA;
-    document.getElementById("cNameB").textContent = nameB;
-
-    setTeamFlag(document.getElementById("cFlagA"), teamAObj, nameA);
-    setTeamFlag(document.getElementById("cFlagB"), teamBObj, nameB);
-
-    const elSA = document.getElementById("cScoreA");
-    const elSB = document.getElementById("cScoreB");
-    elSA.textContent = scoreA;
-    elSB.textContent = scoreB;
-
-    elSA.style.color = scoreA === "Yet to bat" ? "var(--muted)" : "var(--primary)";
-    elSB.style.color = scoreB === "Yet to bat" ? "var(--muted)" : "var(--primary)";
-
-    // --- ACCURATE STATUS DETECTION (Stumps = day break, NOT match completed) ---
     const rawStatus = String(d.status ?? "").trim().toLowerCase();
     const statusStr = String(d.status_str ?? "").trim().toLowerCase();
     const gameState = String(d.settingObj?.game_state_str || d.game_state_str || "").trim().toLowerCase();
@@ -564,31 +596,30 @@ async function fetchMatchScore() {
       hasBattingStarted
     );
 
-    // --- NOTE DISPLAY ---
     const rawNote = d.announcement1 || d.status_note || d.status_str || "";
-    const defaultSchedule = "New Zealand vs India · 2nd Test";
+    const defaultSchedule = "India vs Sri Lanka · 1st ODI · 13 Dec, 2PM IST";
 
+    let noteText;
     if (!isLive && !isEnd) {
-      document.getElementById("cNote").textContent =
-        (rawNote && !rawNote.toLowerCase().includes("progress")) ? rawNote : defaultSchedule;
+      noteText = (rawNote && !rawNote.toLowerCase().includes("progress")) ? rawNote : defaultSchedule;
     } else {
-      document.getElementById("cNote").textContent = rawNote || (isEnd ? "Match Ended" : isStumps ? "Stumps - Day Ended" : "Match in progress");
+      noteText = rawNote || (isEnd ? "Match Ended" : isStumps ? "Stumps - Day Ended" : "Match in progress");
     }
 
-    const tag = document.getElementById("cStatus");
+    let statusType = "upcoming";
+    let statusText = "UPCOMING";
     if (isEnd) {
-      tag.className = "cs-status-tag completed";
-      tag.textContent = "COMPLETED";
+      statusType = "completed";
+      statusText = "COMPLETED";
     } else if (isDayBreak) {
-      tag.className = "cs-status-tag stumps";
-      tag.textContent = isStumps ? "STUMPS" : "BREAK";
+      statusType = isStumps ? "stumps" : "break";
+      statusText = isStumps ? "STUMPS" : "BREAK";
     } else if (isLive) {
-      tag.className = "cs-status-tag live";
-      tag.innerHTML = '<span class="live-dot"></span> LIVE';
-    } else {
-      tag.className = "cs-status-tag";
-      tag.textContent = "UPCOMING";
+      statusType = "live";
+      statusText = "LIVE";
     }
+
+    renderCricketCard({ nameA, nameB, teamAObj, teamBObj, scoreA, scoreB, note: noteText, statusType, statusText });
   } catch (err) {
     console.warn("Cricket score update failed:", err);
   }
@@ -751,6 +782,8 @@ function startRefreshTimer() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  applyManualMatchData();
+
   document.querySelectorAll(".program").forEach(el => {
     programNodes.push({ el, channel: el.getAttribute("data-channel") });
   });
