@@ -174,645 +174,100 @@
   </div>
 
   <script>
-    const bulletins = [
-  [
-    "Guwahati",
-    "Assamese",
-    "11:00 AM",
-    "05 December 2026",
-    "Assamese-Audio1100.mp3"
-  ],
-  [
-    "Shimla",
-    "Hindi",
-    "11:00 AM",
-    "05 December 2026",
-    "simmal-1100.mp3"
-  ],
-  [
-    "Jammu",
-    "Gojri",
-    "10:15 AM",
-    "05 December 2026",
-    "gojari-1015.mp3"
-  ],
-  [
-    "Srinagar",
-    "Urdu",
-    "9:25 AM",
-    "05 December 2026",
-    "URDU-MORNING-NEWS-925.mp3"
-  ],
-  [
-    "Jammu",
-    "Dogri",
-    "9:20 AM",
-    "05 December 2026",
-    "dogri-0920.mp3"
-  ],
-  [
-    "Srinagar",
-    "Kashmiri",
-    "9:20 AM",
-    "05 December 2026",
-    "KASHMIRI-MORNING-NEW920.mp3"
-  ],
-  [
-    "Leh",
-    "Ladakhi",
-    "9:05 AM",
-    "05 December 2026",
-    "leh-0905-1.mp3"
-  ],
-  [
-    "Jaipur",
-    "Hindi",
-    "9:00 AM",
-    "05 December 2026",
-    "jai-9.mp3"
-  ],
-  [
-    "C S Nagar",
-    "Urdu",
-    "9:00 AM",
-    "05 December 2026",
-    "urdu-aa-9-1.mp3"
-  ],
-  [
-    "Patna",
-    "Hindi",
-    "8:47 AM",
-    "05 December 2026",
-    "patna-0840.mp3"
-  ],
-  [
-    "Ranchi",
-    "Hindi",
-    "8:30 AM",
-    "05 December 2026",
-    "rachi-0830-1.mp3"
-  ],
-  [
-    "Shillong",
-    "English",
-    "8:30 AM",
-    "05 December 2026",
-    "NORTH-EAST-8.mp3"
-  ],
-  [
-    "Shillong",
-    "Khasi",
-    "7:45 AM",
-    "05 December 2026",
-    "MORNING-KHASI-N-2.mp3"
-  ],
-  [
-    "Bhuj",
-    "Gujarati",
-    "7:40 AM",
-    "05 December 2026",
-    "bhuj-0740.mp3"
-  ],
-  [
-    "Agartala",
-    "Kokborok",
-    "7:40 AM",
-    "05 December 2026",
-    "Audio-News-Kokborok-M.mp3"
-  ],
-  [
-    "Kolkata",
-    "Bengali",
-    "7:35 AM",
-    "05 December 2026",
-    "bengali-0735.mp3"
-  ],
-  [
-    "Agartala",
-    "Bengali",
-    "7:35 AM",
-    "05 December 2026",
-    "agartla-735.mp3"
-  ],
-  [
-    "Silchar",
-    "Bengali",
-    "7:35 AM",
-    "05 December 2026",
-    "silxajhr-0735.mp3"
-  ],
-  [
-    "Kohima",
-    "English",
-    "7:30 AM",
-    "05 December 2026",
-    "kohima-eng-730-1.mp3"
-  ],
-  [
-    "Aizawl",
-    "Mizo",
-    "7:30 AM",
-    "05 December 2026",
-    "aizwal-0730-1.mp3"
-  ],
-  [
-    "Imphal",
-    "Manipuri",
-    "7:30 AM",
-    "05 December 2026",
-    "imp-730-1.mp3"
-  ],
-  [
-    "panaji",
-    "Konkani",
-    "7:25 AM",
-    "05 December 2026",
-    "pa-725.mp3"
-  ],
-  [
-    "Kohima",
-    "Nagamese",
-    "7:25 AM",
-    "05 December 2026",
-    "kohimanaga-725.mp3"
-  ],
-  [
-    "Kurseong",
-    "Nepali",
-    "7:25 AM",
-    "05 December 2026",
-    "KURSEONG-725-1.mp3"
-  ],
-  [
-    "Dehradun",
-    "Hindi",
-    "7:20 AM",
-    "05 December 2026",
-    "der-720-1.mp3"
-  ],
-  [
-    "Gorakhpur",
-    "Hindi",
-    "7:20 AM",
-    "05 December 2026",
-    "GORAKHPUR.mp3"
-  ],
-  [
-    "Ahmedabad",
-    "Gujarati",
-    "7:10 AM",
-    "05 December 2026",
-    "AHMEDABAD-7-1.mp3"
-  ],
-  [
-    "Bhopal",
-    "Hindi",
-    "7:10 AM",
-    "05 December 2026",
-    "bhopal.mp3"
-  ],
-  [
-    "C S Nagar",
-    "Marathi",
-    "7:10 AM",
-    "05 December 2026",
-    "cs-0710.mp3"
-  ],
-  [
-    "Pune",
-    "Marathi",
-    "7:10 AM",
-    "05 December 2026",
-    "pune-7710.mp3"
-  ],
-  [
-    "Sri Vijaya Puram",
-    "Hindi",
-    "7:05 AM",
-    "05 December 2026",
-    "sri-0705-1.mp3"
-  ],
-  [
-    "Dharwad",
-    "Kannada",
-    "7:05 AM",
-    "05 December 2026",
-    "kanda-0705.mp3"
-  ],
-  [
-    "Odia",
-    "Odia",
-    "7:05 AM",
-    "05 December 2026",
-    "oaid-0705.mp3"
-  ],
-  [
-    "Sambalpur",
-    "Sambalpuri",
-    "6:47 AM",
-    "05 December 2026",
-    "Sambalpur-2.mp3"
-  ],
-  [
-    "Chennai",
-    "Tamil",
-    "6:45 AM",
-    "05 December 2026",
-    "chennai-645-1.mp3"
-  ],
-  [
-    "Vijayawada",
-    "Telugu",
-    "6:45 AM",
-    "05 December 2026",
-    "iajy-0645.mp3"
-  ],
-  [
-    "Calicut",
-    "Malayalam",
-    "6:45 AM",
-    "05 December 2026",
-    "cali-645-2.mp3"
-  ],
-  [
-    "Visakhapatnam",
-    "Telugu",
-    "8:30 PM",
-    "04 December 2026",
-    "Visakhapatnam-2.mp3"
-  ],
-  [
-    "Itanagar",
-    "English",
-    "7:50 PM",
-    "04 December 2026",
-    "eng-ita-2.mp3"
-  ],
-  [
-    "Itanagar",
-    "Hindi",
-    "7:45 PM",
-    "04 December 2026",
-    "hindi-ita-2.mp3"
-  ],
-  [
-    "Dehradun",
-    "Kumauni",
-    "7:30 PM",
-    "04 December 2026",
-    "kumauni.mp3"
-  ],
-  [
-    "Lucknow",
-    "Hindi",
-    "7:20 PM",
-    "04 December 2026",
-    "luck-2.mp3"
-  ],
-  [
-    "Mumbai",
-    "Marathi",
-    "7:00 PM",
-    "04 December 2026",
-    "mumbai-19-1.mp3"
-  ],
-  [
-    "Gangtok",
-    "Bhutia",
-    "6:50 PM",
-    "04 December 2026",
-    "Gangtok.mp3"
-  ],
-  [
-    "Cuttack",
-    "Odia",
-    "6:45 PM",
-    "04 December 2026",
-    "cuttcak.mp3"
-  ],
-  [
-    "Raipur",
-    "Hindi",
-    "6:45 PM",
-    "04 December 2026",
-    "Raipur45.mp3"
-  ],
-  [
-    "Jaipur",
-    "Rajasthani",
-    "6:45 PM",
-    "04 December 2026",
-    "RAJASTHANI-1.mp3"
-  ],
-  [
-    "Gangtok",
-    "Lepcha",
-    "6:45 PM",
-    "04 December 2026",
-    "Lepcha-News.mp3"
-  ],
-  [
-    "Bengaluru",
-    "Kannada",
-    "6:40 PM",
-    "04 December 2026",
-    "bang-1840-1.mp3"
-  ],
-  [
-    "Shillong",
-    "Jaintia",
-    "6:40 PM",
-    "04 December 2026",
-    "jaintia.mp3"
-  ],
-  [
-    "Gangtok",
-    "Nepali",
-    "6:40 PM",
-    "04 December 2026",
-    "Nepali-1.mp3"
-  ],
-  [
-    "Thiruvananthapuram",
-    "Malayalam",
-    "6:30 PM",
-    "04 December 2026",
-    "Tpuram-2.mp3"
-  ],
-  [
-    "Patna",
-    "Maithili",
-    "6:25 PM",
-    "04 December 2026",
-    "Maithili.mp3"
-  ],
-  [
-    "Jalandhar",
-    "Punjabi",
-    "6:20 PM",
-    "04 December 2026",
-    "Jalandhar-4.mp3"
-  ],
-  [
-    "Ahmedabad",
-    "Sindhi",
-    "6:15 PM",
-    "04 December 2026",
-    "sindhii-1.mp3"
-  ],
-  [
-    "Hyderabad",
-    "Telugu",
-    "6:10 PM",
-    "04 December 2026",
-    "hy-18110.mp3"
-  ],
-  [
-    "Chandigarh",
-    "Hindi",
-    "6:10 PM",
-    "04 December 2026",
-    "chnnn.mp3"
-  ],
-  [
-    "Pudducherry",
-    "Tamil",
-    "6:10 PM",
-    "04 December 2026",
-    "pondi-2.mp3"
-  ],
-  [
-    "Raipur",
-    "Chhattisgarh",
-    "6:10 PM",
-    "04 December 2026",
-    "Chhattisgarh.mp3"
-  ],
-  [
-    "Shillong",
-    "Garo",
-    "6:05 PM",
-    "04 December 2026",
-    "GARO.mp3"
-  ],
-  [
-    "Nagpur",
-    "Marathi",
-    "6:05 PM",
-    "04 December 2026",
-    "nagpur1805.mp3"
-  ],
-  [
-    "Gorakhpur",
-    "Bhojpuri",
-    "6:00 PM",
-    "04 December 2026",
-    "Bhojpuri.mp3"
-  ],
-  [
-    "Dibrugarh",
-    "Assamese",
-    "6:00 PM",
-    "04 December 2026",
-    "Assamese-Audio-1800-Hrs.mp3"
-  ],
-  [
-    "Pune",
-    "Maithili",
-    "6:00 PM",
-    "04 December 2026",
-    "pune1800.mp3"
-  ],
-  [
-    "Hyderabad",
-    "Urdu",
-    "5:50 PM",
-    "04 December 2026",
-    "Hyderabad-1.mp3"
-  ],
-  [
-    "Srinagar",
-    "Gojri",
-    "5:50 PM",
-    "04 December 2026",
-    "GOJRI.mp3"
-  ],
-  [
-    "Guwahati",
-    "Bodo",
-    "4:30 PM",
-    "04 December 2026",
-    "bodpo.mp3"
-  ],
-  [
-    "Srinagar",
-    "Pahari",
-    "4:20 PM",
-    "04 December 2026",
-    "pahari.mp3"
-  ],
-  [
-    "Tiruchirapalli",
-    "Tamil",
-    "1:45 PM",
-    "04 December 2026",
-    "trichyy-1.mp3"
-  ],
-  [
-    "Lucknow",
-    "Urdu",
-    "1:10 PM",
-    "04 December 2026",
-    "urdu-ll-110-1.mp3"
-  ],
-  [
-    "Dehradun",
-    "Garhwali",
-    "6:50 PM",
-    "01 December 2026",
-    "Garhwaliii.mp3"
-  ],
-  [
-    "Guwahati",
-    "Karbi",
-    "4:45 PM",
-    "01 December 2026",
-    "karau-1645.mp3"
-  ],
-  [
-    "Guwahati",
-    "Nepali",
-    "3:15 PM",
-    "01 December 2026",
-    "nelai-1515.mp3"
-  ],
-  [
-    "Malayalam",
-    "Malayalam",
-    "12:30 PM",
-    "30 November 2026",
-    "malamyma-1230.mp3"
-  ],
-  [
-    "Punjabi",
-    "Punjabi",
-    "8:30 AM",
-    "28 November 2026",
-    "Punjabi-0830-0840-27.mp3"
-  ],
-  [
-    "Pudducherry",
-    "Telugu",
-    "6:10 PM",
-    "13 November 2026",
-    "pudu-yd-1810.mp3"
-  ],
-  [
-    "Kannada",
-    "Kannada",
-    "2:30 PM",
-    "11 November 2026",
-    "Kannada-30.mp3"
-  ],
-  [
-    "Marathi",
-    "Marathi",
-    "3:00 PM",
-    "09 November 2026",
-    "bbm.mp3"
-  ],
-  [
-    "Guwahati",
-    "Dibrugarh",
-    "6:00 PM",
-    "08 November 2026",
-    "asam-dib.mp3"
-  ],
-  [
-    "Gorakhpur",
-    "Nagamese",
-    "7:25 AM",
-    "05 November 2026",
-    "nagames-0725.mp3"
-  ],
-  [
-    "Nepali",
-    "Nepali",
-    "7:25 PM",
-    "02 November 2026",
-    "nsd-ne5p-uad-1925.mp3"
-  ],
-  [
-    "Srinagar",
-    "Hindi",
-    "7:05 PM",
-    "02 November 2026",
-    "sri-aud-1905.mp3"
-  ],
-  [
-    "Sindhi",
-    "Sindhi",
-    "6:15 PM",
-    "29 October 2026",
-    "sindi-1815-1.mp3"
-  ],
-  [
-    "Shillong",
-    "Hindi",
-    "8:30 AM",
-    "12 October 2026",
-    "shill-audio.mp3"
-  ],
-  [
-    "Telugu",
-    "Telugu",
-    "8:30 PM",
-    "05 October 2026",
-    "vish-audio-1.mp3"
-  ],
-  [
-    "panaji",
-    "Kumauni",
-    "7:20 PM",
-    "05 October 2026",
-    "panj-id-1920.mp3"
-  ],
-  [
-    "Kashmiri",
-    "Kashmiri",
-    "7:45 AM",
-    "03 October 2026",
-    "KASHMIRI-NSD-0745-1.mp3"
-  ],
-  [
-    "Ahmedabad",
-    "Odia",
-    "2:30 PM",
-    "27 September 2026",
-    "ahme-1430-7.mp3"
-  ],
-  [
-    "Tamil",
-    "Tamil",
-    "7:15 PM",
-    "21 September 2026",
-    "Tamil-1915-5.mp3"
-  ],
-  [
-    "Mumbai",
-    "Lepcha",
-    "5:00 PM",
-    "18 September 2026",
-    "muuuuu.mp3"
-  ],
-  [
-    "Jammu",
-    "English",
-    "4:55 PM",
-    "17 September 2026",
-    "ita-eng-2.mp3"
-  ]
-];
+    const rawBulletins = [
+      ["Guwahati", "Assamese", "6:45 PM", "05 December 2026", "guwahati-1845-2.mp3"],
+      ["Kurseong", "Nepali", "6:50 PM", "05 December 2026", "Kursong-1850.mp3"],
+      ["Gangtok", "Bhutia", "6:50 PM", "05 December 2026", "Bhutia-1.mp3"],
+      ["Ranchi", "Hindi", "7:00 PM", "05 December 2026", "Ranchi-1900.mp3"],
+      ["Sambalpur", "Sambalpuri", "7:02 PM", "05 December 2026", "Sambalpur-3.mp3"],
+      ["Sri Vijaya Puram", "Hindi", "7:05 PM", "05 December 2026", "Vijyapurm.mp3"],
+      ["Kohima", "Nagamese", "7:10 PM", "05 December 2026", "Nagamese-1910.mp3"],
+      ["Ahmedabad", "Gujarati", "7:10 PM", "05 December 2026", "Ahmdabd-1910-1.mp3"],
+      ["Leh", "Ladakhi", "7:15 PM", "05 December 2026", "Leh-1915.mp3"],
+      ["Kohima", "English", "7:20 PM", "05 December 2026", "Kohima-1920.mp3"],
+      ["Panaji", "Konkani", "7:20 PM", "05 December 2026", "Panaji-1920.mp3"],
+      ["Dehradun", "Kumauni", "7:30 PM", "05 December 2026", "kumauni-1.mp3"],
+      ["Bhuj", "Gujarati", "6:25 PM", "05 December 2026", "Bhuj-2.mp3"],
+      ["Chennai", "Tamil", "6:30 PM", "05 December 2026", "Chnei-1830.mp3"],
+      ["Thiruvananthapuram", "Malayalam", "6:30 PM", "05 December 2026", "Tipuram-1830-1.mp3"],
+      ["Dehradun", "Hindi", "6:30 PM", "05 December 2026", "Dehardun-1830-1.mp3"],
+      ["Jaipur", "Hindi", "6:30 PM", "05 December 2026", "jaipur-1830-2.mp3"],
+      ["Aizawl", "Mizo", "6:30 PM", "05 December 2026", "aizwalll.mp3"],
+      ["Gangtok", "Nepali", "6:40 PM", "05 December 2026", "Gang-Nepali-1840.mp3"],
+      ["Bengaluru", "Kannada", "6:40 PM", "05 December 2026", "bang-1840-2.mp3"],
+      ["Shillong", "Jaintia", "6:40 PM", "05 December 2026", "JAINTIA.mp3"],
+      ["Jaipur", "Rajasthani", "6:45 PM", "05 December 2026", "RAJASTHANI-2.mp3"],
+      ["Gangtok", "Lepcha", "6:45 PM", "05 December 2026", "Lepcha-3.mp3"],
+      ["Raipur", "Hindi", "6:45 PM", "05 December 2026", "Raipur-1845-1.mp3"],
+      ["Gorakhpur", "Hindi", "6:05 PM", "05 December 2026", "Gorakhpur.mp3"],
+      ["Shillong", "Garo", "6:05 PM", "05 December 2026", "GARO-1.mp3"],
+      ["Nagpur", "Marathi", "6:05 PM", "05 December 2026", "nagpur-2.mp3"],
+      ["Visakhapatnam", "Telugu", "6:10 PM", "05 December 2026", "Visakhapatnam-3.mp3"],
+      ["Chandigarh", "Hindi", "6:10 PM", "05 December 2026", "Chandigarh-1810.mp3"],
+      ["Pudducherry", "Tamil", "6:10 PM", "05 December 2026", "pondi-3.mp3"],
+      ["C S Nagar", "Marathi", "6:10 PM", "05 December 2026", "Sambhajinagar-.mp3"],
+      ["Raipur", "Chhattisgarh", "6:10 PM", "05 December 2026", "Chhattisgarhi-1810.mp3"],
+      ["Hyderabad", "Telugu", "6:10 PM", "05 December 2026", "hyd-1810-1.mp3"],
+      ["Jammu", "Dogri", "6:15 PM", "05 December 2026", "jammu-1815-3.mp3"],
+      ["Ahmedabad", "Sindhi", "6:15 PM", "05 December 2026", "Shindhi-1815.mp3"],
+      ["Jalandhar", "Punjabi", "6:20 PM", "05 December 2026", "Jalandhar-5.mp3"],
+      ["Srinagar", "Pahari", "4:20 PM", "05 December 2026", "PAHARI-1.mp3"],
+      ["Guwahati", "Bodo", "4:30 PM", "05 December 2026", "Bodo.mp3"],
+      ["Itanagar", "Hindi", "4:45 PM", "05 December 2026", "ita-hindi-3.mp3"],
+      ["Itanagar", "English", "4:55 PM", "05 December 2026", "ita-eng-2.mp3"],
+      ["Jammu", "Gojri", "5:00 PM", "05 December 2026", "jg-1.mp3"],
+      ["Srinagar", "Gojri", "5:50 PM", "05 December 2026", "Gojri-1750.mp3"],
+      ["Hyderabad", "Urdu", "5:50 PM", "05 December 2026", "hyd-1750.mp3"],
+      ["Shimla", "Hindi", "6:00 PM", "05 December 2026", "Shimal-1800.mp3"],
+      ["Dibrugarh", "Assamese", "6:00 PM", "05 December 2026", "Asamsese-dib.mp3"],
+      ["Pune", "Marathi", "6:00 PM", "05 December 2026", "Pune-1.mp3"],
+      ["Gorakhpur", "Bhojpuri", "6:00 PM", "05 December 2026", "Gorakh-Bhoj-1800.mp3"],
+      ["Kolkata", "Bengali", "1:40 PM", "05 December 2026", "kolkata-1340-1.mp3"],
+      ["Tiruchirapalli", "Tamil", "1:45 PM", "05 December 2026", "tirrr.mp3"],
+      ["Bhopal", "Hindi", "2:10 PM", "05 December 2026", "bhopal-1.mp3"],
+      ["Cuttack", "Odia", "2:32 PM", "05 December 2026", "cuttack.mp3"],
+      ["Mumbai", "Marathi", "3:00 PM", "05 December 2026", "mumbai.mp3"],
+      ["Guwahati", "Nepali", "3:15 PM", "05 December 2026", "Nepali-3.mp3"],
+      ["Guwahati", "Karbi", "3:45 PM", "05 December 2026", "karbi-2.mp3"],
+      ["Srinagar", "Urdu", "9:25 AM", "05 December 2026", "URDU-MORNING-NEWS-925.mp3"],
+      ["Srinagar", "Kashmiri", "9:20 AM", "05 December 2026", "KASHMIRI-MORNING-NEW920.mp3"],
+      ["C S Nagar", "Urdu", "9:00 AM", "05 December 2026", "urdu-aa-9-1.mp3"],
+      ["Patna", "Hindi", "8:47 AM", "05 December 2026", "patna-0840.mp3"],
+      ["Shillong", "English", "8:30 AM", "05 December 2026", "NORTH-EAST-8.mp3"],
+      ["Shillong", "Khasi", "7:45 AM", "05 December 2026", "MORNING-KHASI-N-2.mp3"],
+      ["Agartala", "Kokborok", "7:40 AM", "05 December 2026", "Audio-News-Kokborok-M.mp3"],
+      ["Kolkata", "Bengali", "7:35 AM", "05 December 2026", "bengali-0735.mp3"],
+      ["Agartala", "Bengali", "7:35 AM", "05 December 2026", "agartla-735.mp3"],
+      ["Silchar", "Bengali", "7:35 AM", "05 December 2026", "silxajhr-0735.mp3"],
+      ["Imphal", "Manipuri", "7:30 AM", "05 December 2026", "imp-730-1.mp3"],
+      ["Dharwad", "Kannada", "7:05 AM", "05 December 2026", "kanda-0705.mp3"],
+      ["Odia", "Odia", "7:05 AM", "05 December 2026", "oaid-0705.mp3"],
+      ["Vijayawada", "Telugu", "6:45 AM", "05 December 2026", "iajy-0645.mp3"],
+      ["Calicut", "Malayalam", "6:45 AM", "05 December 2026", "cali-645-2.mp3"],
+      ["Lucknow", "Hindi", "7:20 PM", "04 December 2026", "luck-2.mp3"],
+      ["Patna", "Maithili", "6:25 PM", "04 December 2026", "Maithili.mp3"],
+      ["Pune", "Maithili", "6:00 PM", "04 December 2026", "pune1800.mp3"],
+      ["Lucknow", "Urdu", "1:10 PM", "04 December 2026", "urdu-ll-110-1.mp3"],
+      ["Dehradun", "Garhwali", "6:50 PM", "01 December 2026", "Garhwaliii.mp3"],
+      ["Malayalam", "Malayalam", "12:30 PM", "30 November 2026", "malamyma-1230.mp3"],
+      ["Punjabi", "Punjabi", "8:30 AM", "28 November 2026", "Punjabi-0830-0840-27.mp3"],
+      ["Pudducherry", "Telugu", "6:10 PM", "13 November 2026", "pudu-yd-1810.mp3"],
+      ["Kannada", "Kannada", "2:30 PM", "11 November 2026", "Kannada-30.mp3"],
+      ["Marathi", "Marathi", "3:00 PM", "09 November 2026", "bbm.mp3"],
+      ["Guwahati", "Dibrugarh", "6:00 PM", "08 November 2026", "asam-dib.mp3"],
+      ["Gorakhpur", "Nagamese", "7:25 AM", "05 November 2026", "nagames-0725.mp3"],
+      ["Nepali", "Nepali", "7:25 PM", "02 November 2026", "nsd-ne5p-uad-1925.mp3"],
+      ["Srinagar", "Hindi", "7:05 PM", "02 November 2026", "sri-aud-1905.mp3"],
+      ["Sindhi", "Sindhi", "6:15 PM", "29 October 2026", "sindi-1815-1.mp3"],
+      ["Shillong", "Hindi", "8:30 AM", "12 October 2026", "shill-audio.mp3"],
+      ["Telugu", "Telugu", "8:30 PM", "05 October 2026", "vish-audio-1.mp3"],
+      ["Panaji", "Kumauni", "7:20 PM", "05 October 2026", "panj-id-1920.mp3"],
+      ["Kashmiri", "Kashmiri", "7:45 AM", "03 October 2026", "KASHMIRI-NSD-0745-1.mp3"],
+      ["Ahmedabad", "Odia", "2:30 PM", "27 September 2026", "ahme-1430-7.mp3"],
+      ["Tamil", "Tamil", "7:15 PM", "21 September 2026", "Tamil-1915-5.mp3"],
+      ["Mumbai", "Lepcha", "5:00 PM", "18 September 2026", "muuuuu.mp3"],
+      ["Jammu", "English", "4:55 PM", "17 September 2026", "ita-eng-2.mp3"]
+    ];
 
     const STORAGE_KEY = 'air_selected_lang';
     const UPLOAD_ROOT = 'https://newsonair.gov.in/wp-content/uploads/';
@@ -821,6 +276,70 @@
       May: '05', June: '06', July: '07', August: '08',
       September: '09', October: '10', November: '11', December: '12'
     };
+
+    function format12Hour(timeStr) {
+      const s = (timeStr || '').trim();
+      const ampmMatch = s.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (ampmMatch) {
+        const hour = parseInt(ampmMatch[1], 10);
+        const min = ampmMatch[2];
+        const period = ampmMatch[3].toUpperCase();
+        return `${hour}:${min} ${period}`;
+      }
+      const h24Match = s.match(/^(\d{1,2}):(\d{2})$/);
+      if (h24Match) {
+        let hour = parseInt(h24Match[1], 10);
+        const min = h24Match[2];
+        const period = hour >= 12 ? 'PM' : 'AM';
+        hour = hour % 12;
+        if (hour === 0) hour = 12;
+        return `${hour}:${min} ${period}`;
+      }
+      return s;
+    }
+
+    function toSortableTimestamp(timeStr, dateStr) {
+      const t12 = format12Hour(timeStr);
+      const tMatch = t12.match(/^(\d{1,2}):(\d{2})\s+(AM|PM)$/);
+      let hours = 0;
+      let minutes = 0;
+      if (tMatch) {
+        hours = parseInt(tMatch[1], 10);
+        minutes = parseInt(tMatch[2], 10);
+        if (tMatch[3] === 'PM' && hours !== 12) hours += 12;
+        if (tMatch[3] === 'AM' && hours === 12) hours = 0;
+      }
+      const dParts = (dateStr || '').trim().split(/\s+/);
+      const day = parseInt(dParts[0], 10) || 1;
+      const month = parseInt(MONTH_MAP[dParts[1]] || '01', 10);
+      const year = parseInt(dParts[2], 10) || 2026;
+      return new Date(year, month - 1, day, hours, minutes).getTime();
+    }
+
+    function getLatestBulletinsPerCityLang(list) {
+      const latestMap = new Map();
+      for (let i = 0; i < list.length; i++) {
+        const [city, lang, time, date, file] = list[i];
+        const cleanCity = (city || '').trim();
+        const cleanLang = (lang || '').trim();
+        const time12 = format12Hour(time);
+        const ts = toSortableTimestamp(time12, date);
+        const key = `${cleanCity.toLowerCase()}__${cleanLang.toLowerCase()}`;
+
+        const existing = latestMap.get(key);
+        if (!existing || ts >= existing.ts) {
+          latestMap.set(key, {
+            item: [cleanCity, cleanLang, time12, (date || '').trim(), (file || '').trim()],
+            ts
+          });
+        }
+      }
+      return [...latestMap.values()]
+        .sort((a, b) => b.ts - a.ts)
+        .map((entry) => entry.item);
+    }
+
+    const bulletins = getLatestBulletinsPerCityLang(rawBulletins);
 
     const modal = document.getElementById('langModal');
     const openModalBtn = document.getElementById('openModalBtn');
@@ -835,7 +354,7 @@
 
     function getAudioUrl(dateStr, fileName) {
       const parts = dateStr.trim().split(/\s+/);
-      const month = MONTH_MAP[parts[1]] || '11';
+      const month = MONTH_MAP[parts[1]] || '12';
       const year = parts[2] || '2026';
       return `${UPLOAD_ROOT}${year}/${month}/${fileName}`;
     }
