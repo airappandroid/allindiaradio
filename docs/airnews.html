@@ -269,6 +269,7 @@
       ["Jammu", "English", "4:55 PM", "17 September 2026", "ita-eng-2.mp3"]
     ];
 
+    const EXCLUDED_LANGUAGES = new Set(['dibrugarh']);
     const STORAGE_KEY = 'air_selected_lang';
     const UPLOAD_ROOT = 'https://newsonair.gov.in/wp-content/uploads/';
     const MONTH_MAP = {
@@ -322,6 +323,8 @@
         const [city, lang, time, date, file] = list[i];
         const cleanCity = (city || '').trim();
         const cleanLang = (lang || '').trim();
+        if (!cleanLang || EXCLUDED_LANGUAGES.has(cleanLang.toLowerCase())) continue;
+
         const time12 = format12Hour(time);
         const ts = toSortableTimestamp(time12, date);
         const key = `${cleanCity.toLowerCase()}__${cleanLang.toLowerCase()}`;
@@ -350,7 +353,11 @@
     const langSearchInput = document.getElementById('langSearchInput');
     const langChipContainer = document.getElementById('langChipContainer');
 
-    const uniqueLanguages = [...new Set(bulletins.map((b) => b[1]))].sort((a, b) => a.localeCompare(b));
+    const uniqueLanguages = [...new Set(
+      bulletins
+        .map((b) => b[1])
+        .filter((l) => !EXCLUDED_LANGUAGES.has(l.toLowerCase()))
+    )].sort((a, b) => a.localeCompare(b));
 
     function getAudioUrl(dateStr, fileName) {
       const parts = dateStr.trim().split(/\s+/);
@@ -364,9 +371,10 @@
     }
 
     function renderBulletins(lang) {
-      currentLangText.textContent = lang || 'All Languages';
-      const filtered = lang
-        ? bulletins.filter((b) => b[1].toLowerCase() === lang.toLowerCase())
+      const activeLang = lang && EXCLUDED_LANGUAGES.has(lang.toLowerCase()) ? 'Assamese' : lang;
+      currentLangText.textContent = activeLang || 'All Languages';
+      const filtered = activeLang
+        ? bulletins.filter((b) => b[1].toLowerCase() === activeLang.toLowerCase())
         : bulletins;
 
       bulletinList.textContent = '';
@@ -485,7 +493,10 @@
     });
 
     const saved = localStorage.getItem(STORAGE_KEY);
-    const initialLang = saved || 'Assamese';
+    const initialLang = (!saved || EXCLUDED_LANGUAGES.has(saved.toLowerCase())) ? 'Assamese' : saved;
+    if (saved && EXCLUDED_LANGUAGES.has(saved.toLowerCase())) {
+      localStorage.setItem(STORAGE_KEY, 'Assamese');
+    }
     renderChips(initialLang);
     renderBulletins(initialLang);
     if (!saved) {
