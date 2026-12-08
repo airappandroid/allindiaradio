@@ -175,8 +175,30 @@
 
   <script>
     const rawBulletins = [
+      ["Kolkata", "Bengali", "7:50 PM", "08 December 2026", "Bengali-1950-.mp3"],
+      ["Agartala", "Bengali", "7:55 PM", "08 December 2026", "Agr-Bengali-2.mp3"],
+      ["Agartala", "Kokborok", "7:45 PM", "08 December 2026", "Kokborok-4.mp3"],
+      ["Silchar", "Bengali", "7:45 PM", "08 December 2026", "Silchar-4.mp3"],
+      ["Imphal", "Manipuri", "7:30 PM", "08 December 2026", "IMPHAL-5.mp3"],
+      ["Patna", "Hindi", "7:30 PM", "08 December 2026", "patna-1930-2.mp3"],
+      ["Panaji", "Konkani", "7:20 PM", "08 December 2026", "Panaji-1920-3.mp3"],
+      ["Kohima", "English", "7:20 PM", "08 December 2026", "Kohima-1920-1.mp3"],
+      ["Lucknow", "Hindi", "7:20 PM", "08 December 2026", "luck-5.mp3"],
+      ["Leh", "Ladakhi", "7:15 PM", "08 December 2026", "Leh-.mp3"],
+      ["Bhopal", "Hindi", "7:10 PM", "08 December 2026", "bhopal-1910-6.mp3"],
+      ["Ahmedabad", "Gujarati", "7:10 PM", "08 December 2026", "Ahmedabad-1910-.mp3"],
+      ["Kohima", "Nagamese", "7:10 PM", "08 December 2026", "Nagamese-1910-1.mp3"],
+      ["Sri Vijaya Puram", "Hindi", "7:05 PM", "08 December 2026", "Srivijaypuram-1905.mp3"],
+      ["Sambalpur", "Sambalpuri", "7:02 PM", "08 December 2026", "Sambalpur-5.mp3"],
+      ["Ranchi", "Hindi", "7:00 PM", "08 December 2026", "Rachi-1900.mp3"],
       ["Jalandhar", "Punjabi", "6:59 PM", "08 December 2026", "Jalandhar-1820-1.mp3"],
+      ["Gangtok", "Bhutia", "6:50 PM", "08 December 2026", "Bhutia-.mp3"],
+      ["Kurseong", "Nepali", "6:50 PM", "08 December 2026", "Kurseong-.mp3"],
       ["Gangtok", "Lepcha", "6:45 PM", "08 December 2026", "Lepcha-5.mp3"],
+      ["Jaipur", "Rajasthani", "6:45 PM", "08 December 2026", "Rajasthani-1.mp3"],
+      ["Guwahati", "Assamese", "6:45 PM", "08 December 2026", "guwahati-1845-3.mp3"],
+      ["Cuttack", "Odia", "6:45 PM", "08 December 2026", "CUTTACK-1.mp3"],
+      ["Raipur", "Hindi", "6:45 PM", "08 December 2026", "Raipur-1845-3.mp3"],
       ["Shillong", "Jaintia", "6:40 PM", "08 December 2026", "JAINTIA-3.mp3"],
       ["Bengaluru", "Kannada", "6:40 PM", "08 December 2026", "bang-1840-4.mp3"],
       ["Gangtok", "Nepali", "6:40 PM", "08 December 2026", "Gantok-.mp3"],
@@ -625,7 +647,8 @@
       if (show) {
         langSearchInput.value = '';
         filterChips('');
-        setTimeout(() => langSearchInput.focus(), 50);
+      } else {
+        langSearchInput.blur();
       }
     }
 
