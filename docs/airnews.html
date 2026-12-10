@@ -1,756 +1,1372 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AIR Regional News Bulletins</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #090e17;
-      color: #e2e8f0;
-      padding: 16px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    .header-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      gap: 10px;
-    }
-    .header-title { font-size: 20px; font-weight: 700; color: #fff; }
-    .change-lang-btn {
-      background: #131c2b;
-      border: 1px solid #1f2d45;
-      color: #38bdf8;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
-    }
-    .change-lang-btn:active { background: #1a273c; }
-    .bulletin-list { display: flex; flex-direction: column; gap: 12px; }
-    .bulletin-card {
-      background-color: #131a28;
-      border: 1px solid #1e293d;
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: inherit;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      content-visibility: auto;
-      contain-intrinsic-size: 82px;
-      contain: content;
-    }
-    .bulletin-info { flex: 1; margin-right: 14px; min-width: 0; }
-    .bulletin-heading { font-size: 16px; font-weight: 600; color: #ffffff; margin-bottom: 4px; }
-    .bulletin-meta { font-size: 13px; color: #7c8ba1; }
-    .lang-badge {
-      background-color: #10263f;
-      border: 1px solid #1a3c61;
-      color: #38bdf8;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-    .play-icon-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: #0091ff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      text-decoration: none;
-      -webkit-tap-highlight-color: transparent;
-      outline: none;
-      border: 0;
-      cursor: pointer;
-    }
-    .play-icon-wrap:active, .play-icon-wrap:focus, .play-icon-wrap:hover {
-      background-color: #0091ff;
-      outline: none;
-    }
-    .play-icon {
-      width: 0;
-      height: 0;
-      border-top: 6px solid transparent;
-      border-bottom: 6px solid transparent;
-      border-left: 11px solid #ffffff;
-      margin-left: 2px;
-    }
-    .empty-msg { display: none; text-align: center; padding: 40px 16px; color: #7c8ba1; font-size: 15px; }
-
-    /* Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background-color: #090e17;
-      z-index: 9999;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.15s ease, visibility 0.15s;
-    }
-    .modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-title { font-size: 18px; font-weight: 700; color: #fff; }
-    .close-btn {
-      background: #131a28;
-      border: 1px solid #1e293d;
-      color: #fff;
-      font-size: 20px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
-    }
-    .search-input-box {
-      width: 100%;
-      background: #131a28;
-      border: 1px solid #1e293d;
-      border-radius: 12px;
-      padding: 10px 14px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-      margin-bottom: 12px;
-    }
-    .lang-chip-list {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      overflow-y: auto;
-      align-content: flex-start;
-      -webkit-overflow-scrolling: touch;
-    }
-    .lang-chip {
-      background: #131a28;
-      border: 1px solid #1e293d;
-      color: #cbd5e1;
-      padding: 12px 8px;
-      border-radius: 12px;
-      font-size: 14px;
-      cursor: pointer;
-      text-align: center;
-    }
-    .lang-chip.is-hidden { display: none !important; }
-    .lang-chip.active { background: #0091ff; border-color: #0091ff; color: #fff; font-weight: 600; }
-  </style>
-</head>
-<body>
-
-  <div class="header-wrap">
-    <div class="header-title">📻 AIR News</div>
-    <button type="button" class="change-lang-btn" id="openModalBtn">🌐 <span id="currentLangText">Select Language</span></button>
-  </div>
-
-  <div class="bulletin-list" id="bulletinList"></div>
-  <div id="emptyMsg" class="empty-msg">No bulletins found.</div>
-
-  <div class="modal-overlay" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
-    <div class="modal-top">
-      <div class="modal-title" id="langModalTitle">Select Language</div>
-      <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
-    </div>
-    <input type="text" id="langSearchInput" class="search-input-box" placeholder="Search language..." autocomplete="off">
-    <div class="lang-chip-list" id="langChipContainer"></div>
-  </div>
-
-  <script>
-    const rawBulletins = [
-      ["Guwahati", "Assamese", "9:25 PM", "09 December 2026", "asa2125.mp3"],
-      ["Dehradun", "Kumauni", "7:30 PM", "09 December 2026", "kumauni-3.mp3"],
-      ["Panaji", "Konkani", "7:20 PM", "09 December 2026", "panai-ayd-1920.mp3"],
-      ["Kohima", "English", "7:20 PM", "09 December 2026", "Kohima-eng-1920.mp3"],
-      ["Lucknow", "Hindi", "7:20 PM", "09 December 2026", "luck-6.mp3"],
-      ["Leh", "Ladakhi", "7:15 PM", "09 December 2026", "Leh-1915-1.mp3"],
-      ["Ahmedabad", "Gujarati", "7:10 PM", "09 December 2026", "ahem-aud-19100.mp3"],
-      ["Kohima", "Nagamese", "7:10 PM", "09 December 2026", "nag-ayd-1910.mp3"],
-      ["Bhopal", "Hindi", "7:10 PM", "09 December 2026", "bhopal-1910-7.mp3"],
-      ["Sri Vijaya Puram", "Hindi", "7:05 PM", "09 December 2026", "sri-ad-1905.mp3"],
-      ["Sambalpur", "Sambalpuri", "7:02 PM", "09 December 2026", "sam-aud-10005.mp3"],
-      ["Ranchi", "Hindi", "7:00 PM", "09 December 2026", "RANCHI-1900.mp3"],
-      ["Mumbai", "Marathi", "7:00 PM", "09 December 2026", "Mumbai-19-2.mp3"],
-      ["Gangtok", "Bhutia", "6:50 PM", "09 December 2026", "bhuti-ayd-1850.mp3"],
-      ["Kurseong", "Nepali", "6:50 PM", "09 December 2026", "kur-ayd-18150.mp3"],
-      ["Raipur", "Hindi", "6:45 PM", "09 December 2026", "cha-rai.mp3"],
-      ["Cuttack", "Odia", "6:45 PM", "09 December 2026", "cuttack-2.mp3"],
-      ["Jaipur", "Rajasthani", "6:45 PM", "09 December 2026", "raje-aud-190845.mp3"],
-      ["Gangtok", "Nepali", "6:40 PM", "09 December 2026", "gan-nep-1840.mp3"],
-      ["Bengaluru", "Kannada", "6:40 PM", "09 December 2026", "abng-au0-1840.mp3"],
-      ["Shillong", "Jaintia", "6:40 PM", "09 December 2026", "shil-jen.mp3"],
-      ["Aizawl", "Mizo", "6:30 PM", "09 December 2026", "Aizwal-5.mp3"],
-      ["Chennai", "Tamil", "6:30 PM", "09 December 2026", "chennai-1830-1.mp3"],
-      ["Jaipur", "Hindi", "6:30 PM", "09 December 2026", "jai-hin-aud-18030.mp3"],
-      ["Thiruvananthapuram", "Malayalam", "6:30 PM", "09 December 2026", "Thiruvananthapuram-1830-1.mp3"],
-      ["Patna", "Maithili", "6:25 PM", "09 December 2026", "ptna-mith.mp3"],
-      ["Bhuj", "Gujarati", "6:25 PM", "09 December 2026", "bhuj-2.mp3"],
-      ["Jalandhar", "Punjabi", "6:20 PM", "09 December 2026", "Jalandhar-1820-2.mp3"],
-      ["Ahmedabad", "Sindhi", "6:15 PM", "09 December 2026", "ahem-sindhi-1815.mp3"],
-      ["Jammu", "Dogri", "6:15 PM", "09 December 2026", "dgor-ad-1815.mp3"],
-      ["Pudducherry", "Tamil", "6:10 PM", "09 December 2026", "pondi-6.mp3"],
-      ["Visakhapatnam", "Telugu", "6:10 PM", "09 December 2026", "Visakhapatnam-6.mp3"],
-      ["C S Nagar", "Marathi", "6:10 PM", "09 December 2026", "c-s-nagar-1.mp3"],
-      ["Raipur", "Chhattisgarh", "6:10 PM", "09 December 2026", "CHHATTISGARH-raipur-1810.mp3"],
-      ["Hyderabad", "Telugu", "6:10 PM", "09 December 2026", "hyd-1810-3.mp3"],
-      ["Chandigarh", "Hindi", "6:10 PM", "09 December 2026", "Chandigarh-1810-2.mp3"],
-      ["Shillong", "Garo", "6:05 PM", "09 December 2026", "shil-garo-1805.mp3"],
-      ["Gorakhpur", "Hindi", "6:05 PM", "09 December 2026", "Gorakhpur-2.mp3"],
-      ["Nagpur", "Marathi", "6:05 PM", "09 December 2026", "nagpur-3.mp3"],
-      ["Shimla", "Hindi", "6:00 PM", "09 December 2026", "SHIMLA-1800.mp3"],
-      ["Dibrugarh", "Assamese", "6:00 PM", "09 December 2026", "dibru-4.mp3"],
-      ["Pune", "Marathi", "6:00 PM", "09 December 2026", "Pune-3.mp3"],
-      ["Gorakhpur", "Bhojpuri", "6:00 PM", "09 December 2026", "gor-bhoj1800.mp3"],
-      ["Hyderabad", "Urdu", "5:50 PM", "09 December 2026", "tel-urdu.mp3"],
-      ["Srinagar", "Gojri", "5:50 PM", "09 December 2026", "srigoj.mp3"],
-      ["Guwahati", "Assamese", "5:15 PM", "09 December 2026", "guwahati-1715-6.mp3"],
-      ["Mumbai", "Marathi", "5:00 PM", "09 December 2026", "mum-aud-1700.mp3"],
-      ["Jammu", "Gojri", "5:00 PM", "09 December 2026", "jg-3.mp3"],
-      ["Itanagar", "English", "4:55 PM", "09 December 2026", "ita-eng-4.mp3"],
-      ["Itanagar", "Hindi", "4:45 PM", "09 December 2026", "ita-hindi-5.mp3"],
-      ["Guwahati", "Bodo", "4:30 PM", "09 December 2026", "bodo-1.mp3"],
-      ["Srinagar", "Pahari", "4:20 PM", "09 December 2026", "Pahari-sri.mp3"],
-      ["Guwahati", "Karbi", "3:45 PM", "09 December 2026", "karbi-3.mp3"],
-      ["Guwahati", "Nepali", "3:15 PM", "09 December 2026", "neali.mp3"],
-      ["Mumbai", "Marathi", "3:00 PM", "09 December 2026", "MUMBAI-1500.mp3"],
-      ["Shimla", "Hindi", "3:00 PM", "09 December 2026", "shimla-4.mp3"],
-      ["Ranchi", "Hindi", "2:55 PM", "09 December 2026", "ranchi-255-5.mp3"],
-      ["Cuttack", "Odia", "2:32 PM", "09 December 2026", "MIDDAY-cuttack-2.mp3"],
-      ["Ahmedabad", "Gujarati", "2:30 PM", "09 December 2026", "AHMEDABAD-1430-1.mp3"],
-      ["Kolkata", "Bengali", "7:50 PM", "08 December 2026", "Bengali-1950-.mp3"],
-      ["Agartala", "Bengali", "7:55 PM", "08 December 2026", "Agr-Bengali-2.mp3"],
-      ["Agartala", "Kokborok", "7:45 PM", "08 December 2026", "Kokborok-4.mp3"],
-      ["Silchar", "Bengali", "7:45 PM", "08 December 2026", "Silchar-4.mp3"],
-      ["Imphal", "Manipuri", "7:30 PM", "08 December 2026", "IMPHAL-5.mp3"],
-      ["Patna", "Hindi", "7:30 PM", "08 December 2026", "patna-1930-2.mp3"],
-      ["Panaji", "Konkani", "7:20 PM", "08 December 2026", "Panaji-1920-3.mp3"],
-      ["Kohima", "English", "7:20 PM", "08 December 2026", "Kohima-1920-1.mp3"],
-      ["Lucknow", "Hindi", "7:20 PM", "08 December 2026", "luck-5.mp3"],
-      ["Leh", "Ladakhi", "7:15 PM", "08 December 2026", "Leh-.mp3"],
-      ["Bhopal", "Hindi", "7:10 PM", "08 December 2026", "bhopal-1910-6.mp3"],
-      ["Ahmedabad", "Gujarati", "7:10 PM", "08 December 2026", "Ahmedabad-1910-.mp3"],
-      ["Sri Vijaya Puram", "Hindi", "7:05 PM", "08 December 2026", "Srivijaypuram-1905.mp3"],
-      ["Sambalpur", "Sambalpuri", "7:02 PM", "08 December 2026", "Sambalpur-5.mp3"],
-      ["Ranchi", "Hindi", "7:00 PM", "08 December 2026", "Rachi-1900.mp3"],
-      ["Jalandhar", "Punjabi", "6:59 PM", "08 December 2026", "Jalandhar-1820-1.mp3"],
-      ["Gangtok", "Bhutia", "6:50 PM", "08 December 2026", "Bhutia-.mp3"],
-      ["Kurseong", "Nepali", "6:50 PM", "08 December 2026", "Kurseong-.mp3"],
-      ["Gangtok", "Lepcha", "6:45 PM", "08 December 2026", "Lepcha-5.mp3"],
-      ["Jaipur", "Rajasthani", "6:45 PM", "08 December 2026", "Rajasthani-1.mp3"],
-      ["Guwahati", "Assamese", "6:45 PM", "08 December 2026", "guwahati-1845-3.mp3"],
-      ["Cuttack", "Odia", "6:45 PM", "08 December 2026", "CUTTACK-1.mp3"],
-      ["Raipur", "Hindi", "6:45 PM", "08 December 2026", "Raipur-1845-3.mp3"],
-      ["Shillong", "Jaintia", "6:40 PM", "08 December 2026", "JAINTIA-3.mp3"],
-      ["Bengaluru", "Kannada", "6:40 PM", "08 December 2026", "bang-1840-4.mp3"],
-      ["Gangtok", "Nepali", "6:40 PM", "08 December 2026", "Gantok-.mp3"],
-      ["Dehradun", "Hindi", "6:30 PM", "08 December 2026", "Dehradun1830-.mp3"],
-      ["Aizawl", "Mizo", "6:30 PM", "08 December 2026", "Aizawl-2.mp3"],
-      ["Patna", "Maithili", "6:25 PM", "08 December 2026", "Maithili-.mp3"],
-      ["Bhuj", "Gujarati", "6:25 PM", "08 December 2026", "bhujjj-1.mp3"],
-      ["Jammu", "Dogri", "6:15 PM", "08 December 2026", "jammu-1815-5.mp3"],
-      ["C S Nagar", "Marathi", "6:10 PM", "08 December 2026", "CSN.mp3"],
-      ["Pudducherry", "Tamil", "6:10 PM", "08 December 2026", "pondi-5.mp3"],
-      ["Chandigarh", "Hindi", "6:10 PM", "08 December 2026", "Chandigarh-1810-1.mp3"],
-      ["Visakhapatnam", "Telugu", "6:10 PM", "08 December 2026", "Visakhapatnam-5.mp3"],
-      ["Raipur", "Chhattisgarh", "6:10 PM", "08 December 2026", "Raipur-1810.mp3"],
-      ["Hyderabad", "Telugu", "6:10 PM", "08 December 2026", "hydra-1.mp3"],
-      ["Shillong", "Garo", "6:05 PM", "08 December 2026", "GARO-3.mp3"],
-      ["Gorakhpur", "Hindi", "6:05 PM", "08 December 2026", "Gorakh-Hindi.mp3"],
-      ["Nagpur", "Marathi", "6:00 PM", "08 December 2026", "ngpurr.mp3"],
-      ["Shimla", "Hindi", "6:00 PM", "08 December 2026", "Shimla-1800-1.mp3"],
-      ["Dibrugarh", "Assamese", "6:00 PM", "08 December 2026", "dibru-3.mp3"],
-      ["Gorakhpur", "Bhojpuri", "6:00 PM", "08 December 2026", "Gorakh-Bhoj-1.mp3"],
-      ["Pune", "Marathi", "6:00 PM", "08 December 2026", "puneee.mp3"],
-      ["Hyderabad", "Urdu", "5:50 PM", "08 December 2026", "hyd-urdu-1750.mp3"],
-      ["Srinagar", "Gojri", "5:50 PM", "08 December 2026", "Gojri-1750-1.mp3"],
-      ["Guwahati", "Assamese", "5:15 PM", "08 December 2026", "guwahati-1715-5.mp3"],
-      ["Jammu", "Gojri", "5:00 PM", "08 December 2026", "gojrriii.mp3"],
-      ["Itanagar", "English", "4:55 PM", "08 December 2026", "itanagar55.mp3"],
-      ["Itanagar", "Hindi", "4:45 PM", "08 December 2026", "itanagar.mp3"],
-      ["Srinagar", "Pahari", "4:20 PM", "08 December 2026", "Pahari-1620.mp3"],
-      ["Guwahati", "Karbi", "3:45 PM", "08 December 2026", "Karbi-1.mp3"],
-      ["Guwahati", "Nepali", "3:15 PM", "08 December 2026", "Nepali-5.mp3"],
-      ["Mumbai", "Marathi", "3:00 PM", "08 December 2026", "Mumbai-1500-1.mp3"],
-      ["Shimla", "Hindi", "3:00 PM", "08 December 2026", "shimllaa.mp3"],
-      ["Ranchi", "Hindi", "2:55 PM", "08 December 2026", "ranchi-255-4.mp3"],
-      ["Cuttack", "Odia", "2:32 PM", "08 December 2026", "MID-cuttack-1.mp3"],
-      ["Aizawl", "Mizo", "2:30 PM", "08 December 2026", "Aizwall.mp3"],
-      ["Bengaluru", "Kannada", "2:30 PM", "08 December 2026", "kannada-.mp3"],
-      ["Ahmedabad", "Gujarati", "2:30 PM", "08 December 2026", "Ahemdabad-1430.mp3"],
-      ["Bhopal", "Hindi", "2:10 PM", "08 December 2026", "hopal-1410.mp3"],
-      ["Tiruchirapalli", "Tamil", "1:45 PM", "08 December 2026", "REG-trichipulli-mp3.mp3"],
-      ["Kolkata", "Bengali", "1:40 PM", "08 December 2026", "Kolkata-3.mp3"],
-      ["Vijayawada", "Telugu", "1:20 PM", "08 December 2026", "vijay-audio-1.mp3"],
-      ["Lucknow", "Urdu", "1:10 PM", "08 December 2026", "rudu-1310.mp3"],
-      ["Ranchi", "Hindi", "1:10 PM", "08 December 2026", "ranchi1310.mp3"],
-      ["Jalandhar", "Punjabi", "1:10 PM", "08 December 2026", "jalnder-1310.mp3"],
-      ["Hyderabad", "Telugu", "1:10 PM", "08 December 2026", "hy1310.mp3"],
-      ["Dehradun", "Hindi", "1:05 PM", "08 December 2026", "dehra-1305.mp3"],
-      ["Lucknow", "Hindi", "7:20 PM", "07 December 2026", "luc-hin.mp3"],
-      ["Kohima", "English", "7:20 PM", "07 December 2026", "kohima-eng-.mp3"],
-      ["Panaji", "Konkani", "7:20 PM", "07 December 2026", "Panaji-1920-2.mp3"],
-      ["Leh", "Ladakhi", "7:15 PM", "07 December 2026", "leh-1.mp3"],
-      ["Bhopal", "Hindi", "7:10 PM", "07 December 2026", "bhopa-aud-1910.mp3"],
-      ["Ahmedabad", "Gujarati", "7:10 PM", "07 December 2026", "ahem-uad-100.mp3"],
-      ["Kohima", "Nagamese", "7:10 PM", "07 December 2026", "Nagamese.mp3"],
-      ["Sri Vijaya Puram", "Hindi", "7:05 PM", "07 December 2026", "port-1905.mp3"],
-      ["Sambalpur", "Sambalpuri", "7:02 PM", "07 December 2026", "Sambalpuri.mp3"],
-      ["Mumbai", "Marathi", "7:00 PM", "07 December 2026", "mum-aud-19000.mp3"],
-      ["Ranchi", "Hindi", "7:00 PM", "07 December 2026", "ranchia-ud-1900.mp3"],
-      ["Kurseong", "Nepali", "6:50 PM", "07 December 2026", "kurs-.mp3"],
-      ["Gangtok", "Bhutia", "6:50 PM", "07 December 2026", "Bhutia-Ne-Gangtok-1850.mp3"],
-      ["Guwahati", "Assamese", "6:45 PM", "07 December 2026", "guway-s-1845.mp3"],
-      ["Raipur", "Hindi", "6:45 PM", "07 December 2026", "hin-1845-RAIPUR-1.mp3"],
-      ["Jaipur", "Rajasthani", "6:45 PM", "07 December 2026", "raje-aud-08185.mp3"],
-      ["Gangtok", "Lepcha", "6:45 PM", "07 December 2026", "Lepcha-4.mp3"],
-      ["Cuttack", "Odia", "6:45 PM", "07 December 2026", "odia-645.mp3"],
-      ["Gangtok", "Nepali", "6:40 PM", "07 December 2026", "Gangtok-nepali-1840.mp3"],
-      ["Shillong", "Jaintia", "6:40 PM", "07 December 2026", "JAINTIA-2.mp3"],
-      ["Bengaluru", "Kannada", "6:40 PM", "07 December 2026", "bag-uad-18400.mp3"],
-      ["Thiruvananthapuram", "Malayalam", "6:30 PM", "07 December 2026", "Thiruvananthapuram-1830.mp3"],
-      ["Jaipur", "Hindi", "6:30 PM", "07 December 2026", "rajastrha-hin-1830.mp3"],
-      ["Dehradun", "Hindi", "6:30 PM", "07 December 2026", "Dehradun-hindi-1830.mp3"],
-      ["Chennai", "Tamil", "6:30 PM", "07 December 2026", "Cheni-1830.mp3"],
-      ["Aizawl", "Mizo", "6:30 PM", "07 December 2026", "Aizwaal.mp3"],
-      ["Patna", "Maithili", "6:25 PM", "07 December 2026", "MAITHILI-patna-1825.mp3"],
-      ["Bhuj", "Gujarati", "6:25 PM", "07 December 2026", "Bhuj-3.mp3"],
-      ["Jalandhar", "Punjabi", "6:20 PM", "07 December 2026", "Jalandhar-1820.mp3"],
-      ["Jammu", "Dogri", "6:15 PM", "07 December 2026", "Evening-Dogri-1815.mp3"],
-      ["Ahmedabad", "Sindhi", "6:15 PM", "07 December 2026", "SINDHI-aham-1815.mp3"],
-      ["C S Nagar", "Marathi", "6:10 PM", "07 December 2026", "Sambhajinagar-1.mp3"],
-      ["Visakhapatnam", "Telugu", "6:10 PM", "07 December 2026", "Visakhapatnam-4.mp3"],
-      ["Chandigarh", "Hindi", "6:10 PM", "07 December 2026", "Chandigarh.mp3"],
-      ["Hyderabad", "Telugu", "6:10 PM", "07 December 2026", "hyd-1810-2.mp3"],
-      ["Raipur", "Chhattisgarh", "6:10 PM", "07 December 2026", "Chhattisgarhi-raipur-1810.mp3"],
-      ["Pudducherry", "Tamil", "6:10 PM", "07 December 2026", "Puducherry-tamil-1810.mp3"],
-      ["Shillong", "Garo", "6:05 PM", "07 December 2026", "GARO-2.mp3"],
-      ["Nagpur", "Marathi", "6:05 PM", "07 December 2026", "Nagpur.mp3"],
-      ["Gorakhpur", "Hindi", "6:05 PM", "07 December 2026", "Gorakhpur-1.mp3"],
-      ["Shimla", "Hindi", "6:00 PM", "07 December 2026", "Shimla-1800.mp3"],
-      ["Gorakhpur", "Bhojpuri", "6:00 PM", "07 December 2026", "Gorakh-Bhoj.mp3"],
-      ["Pune", "Marathi", "6:00 PM", "07 December 2026", "Pune-2.mp3"],
-      ["Dibrugarh", "Assamese", "6:00 PM", "07 December 2026", "asssamese.mp3"],
-      ["Hyderabad", "Urdu", "5:50 PM", "07 December 2026", "hyd-1750-1.mp3"],
-      ["Srinagar", "Gojri", "5:50 PM", "07 December 2026", "GOJRI-1.mp3"],
-      ["Guwahati", "Assamese", "5:15 PM", "07 December 2026", "Assamese-News-1715.mp3"],
-      ["Mumbai", "Marathi", "5:00 PM", "07 December 2026", "mum-aud-17500.mp3"],
-      ["Jammu", "Gojri", "5:00 PM", "07 December 2026", "jg-2.mp3"],
-      ["Itanagar", "English", "4:55 PM", "07 December 2026", "ita-eng-3.mp3"],
-      ["Itanagar", "Hindi", "4:45 PM", "07 December 2026", "ita-hindi-4.mp3"],
-      ["Srinagar", "Pahari", "4:20 PM", "07 December 2026", "PAHARI-2.mp3"],
-      ["Guwahati", "Karbi", "3:45 PM", "07 December 2026", "Karbi.mp3"],
-      ["Guwahati", "Nepali", "3:15 PM", "07 December 2026", "Nepali-4.mp3"],
-      ["Shimla", "Hindi", "3:00 PM", "07 December 2026", "Shimla-3.mp3"],
-      ["Mumbai", "Marathi", "3:00 PM", "07 December 2026", "Mumbai-1500.mp3"],
-      ["Ranchi", "Hindi", "2:55 PM", "07 December 2026", "rac-1455.mp3"],
-      ["Cuttack", "Odia", "2:32 PM", "07 December 2026", "REGIONAL-MIDDAY-NE-cuutak-1432.mp3"],
-      ["Ahmedabad", "Gujarati", "2:30 PM", "07 December 2026", "AHMEDABAD-1430.mp3"],
-      ["Aizawl", "Mizo", "2:30 PM", "07 December 2026", "Aizwal-4.mp3"],
-      ["Gangtok", "Bhutia", "6:50 PM", "06 December 2026", "Bhutia-2.mp3"],
-      ["Kurseong", "Nepali", "6:50 PM", "06 December 2026", "Kursong-1850-1.mp3"],
-      ["Ranchi", "Hindi", "7:00 PM", "06 December 2026", "Ranchi-1900-1.mp3"],
-      ["Sri Vijaya Puram", "Hindi", "7:05 PM", "06 December 2026", "Vijya.mp3"],
-      ["Ahmedabad", "Gujarati", "7:10 PM", "06 December 2026", "Ahmdabd-1910-2.mp3"],
-      ["Leh", "Ladakhi", "7:15 PM", "06 December 2026", "Leh-195.mp3"],
-      ["Dehradun", "Kumauni", "7:30 PM", "06 December 2026", "kumauni-2.mp3"],
-      ["Patna", "Hindi", "7:30 PM", "06 December 2026", "Patna-1930-2.mp3"],
-      ["Agartala", "Kokborok", "7:45 PM", "06 December 2026", "Kokborok-2.mp3"],
-      ["Silchar", "Bengali", "7:45 PM", "06 December 2026", "Silchar-1945.mp3"],
-      ["Kolkata", "Bengali", "7:50 PM", "06 December 2026", "Kolkta-1950-1.mp3"],
-      ["Agartala", "Bengali", "7:55 PM", "06 December 2026", "Agr-Bengali-1.mp3"],
-      ["Bhuj", "Gujarati", "6:25 PM", "06 December 2026", "bhuj-audio.mp3"],
-      ["Patna", "Maithili", "6:25 PM", "06 December 2026", "MAITHILI-2.mp3"],
-      ["Jaipur", "Hindi", "6:30 PM", "06 December 2026", "jaipur-1830-3.mp3"],
-      ["Dehradun", "Hindi", "6:30 PM", "06 December 2026", "Dehardun-1830-2.mp3"],
-      ["Aizawl", "Mizo", "6:30 PM", "06 December 2026", "6th-Dec-Evening-1.mp3"],
-      ["Thiruvananthapuram", "Malayalam", "6:30 PM", "06 December 2026", "Tipuarm-1830.mp3"],
-      ["Shillong", "Jaintia", "6:40 PM", "06 December 2026", "JAINTIA-1.mp3"],
-      ["Gangtok", "Nepali", "6:40 PM", "06 December 2026", "Gang-Nepali-1.mp3"],
-      ["Cuttack", "Odia", "6:45 PM", "06 December 2026", "cuttack-audio.mp3"],
-      ["Raipur", "Hindi", "6:45 PM", "06 December 2026", "Raipur-1845-2.mp3"],
-      ["Jaipur", "Rajasthani", "6:45 PM", "06 December 2026", "RAJASTHANI-3.mp3"],
-      ["Gangtok", "Lepcha", "6:45 PM", "06 December 2026", "lepcha.mp3"],
-      ["Gorakhpur", "Bhojpuri", "6:00 PM", "06 December 2026", "bo-audio.mp3"],
-      ["Dibrugarh", "Assamese", "6:00 PM", "06 December 2026", "dibru-2.mp3"],
-      ["Gorakhpur", "Hindi", "6:05 PM", "06 December 2026", "go-audio-1.mp3"],
-      ["Shillong", "Garo", "6:05 PM", "06 December 2026", "1805-1.mp3"],
-      ["Chandigarh", "Hindi", "6:10 PM", "06 December 2026", "hindi-chandi.mp3"],
-      ["Raipur", "Chhattisgarh", "6:10 PM", "06 December 2026", "Chhattisgarhi-1810-1.mp3"],
-      ["Visakhapatnam", "Telugu", "6:10 PM", "06 December 2026", "vish-audio.mp3"],
-      ["C S Nagar", "Marathi", "6:10 PM", "06 December 2026", "1810-cs.mp3"],
-      ["Hyderabad", "Telugu", "6:10 PM", "06 December 2026", "telgu-1810-a.mp3"],
-      ["Ahmedabad", "Sindhi", "6:15 PM", "06 December 2026", "Sindhi-1815.mp3"],
-      ["Jammu", "Dogri", "6:15 PM", "06 December 2026", "jammu-1815-4.mp3"],
-      ["Jalandhar", "Punjabi", "6:20 PM", "06 December 2026", "Jalandhar-6.mp3"],
-      ["Guwahati", "Karbi", "3:45 PM", "06 December 2026", "Karbi-News.mp3"],
-      ["Srinagar", "Pahari", "4:20 PM", "06 December 2026", "Pahari-1.mp3"],
-      ["Guwahati", "Bodo", "4:30 PM", "06 December 2026", "Bodo-News.mp3"],
-      ["Itanagar", "Hindi", "4:45 PM", "06 December 2026", "hin.mp3"],
-      ["Itanagar", "English", "4:55 PM", "06 December 2026", "eng.mp3"],
-      ["Jammu", "Gojri", "5:00 PM", "06 December 2026", "Audio-of-Evening-Gojri-New.mp3"],
-      ["Guwahati", "Assamese", "5:15 PM", "06 December 2026", "guwahati-1715-4.mp3"],
-      ["Srinagar", "Gojri", "5:50 PM", "06 December 2026", "Audio-of-Gojri-News-Bulletin-1750.mp3"],
-      ["Hyderabad", "Urdu", "5:50 PM", "06 December 2026", "hydrbad.mp3"],
-      ["Pune", "Marathi", "6:00 PM", "06 December 2026", "pune-audio-1.mp3"],
-      ["Shimla", "Hindi", "6:00 PM", "06 December 2026", "shim-800.mp3"],
-      ["Nagpur", "Marathi", "6:00 PM", "06 December 2026", "naaga-udio.mp3"],
-      ["Vijayawada", "Telugu", "1:20 PM", "06 December 2026", "vijay-audio.mp3"],
-      ["Kolkata", "Bengali", "1:40 PM", "06 December 2026", "kollkta-audio-1340.mp3"],
-      ["Tiruchirapalli", "Tamil", "1:45 PM", "06 December 2026", "Trichy.mp3"],
-      ["Bhopal", "Hindi", "2:10 PM", "06 December 2026", "bhopal-audio.mp3"],
-      ["Aizawl", "Mizo", "2:30 PM", "06 December 2026", "aia-udio.mp3"],
-      ["Ahmedabad", "Gujarati", "2:30 PM", "06 December 2026", "Ahmdabd.mp3"],
-      ["Bengaluru", "Kannada", "2:30 PM", "06 December 2026", "Baglor-1430.mp3"],
-      ["Cuttack", "Odia", "2:32 PM", "06 December 2026", "MIDDAY-cuttack-1.mp3"],
-      ["Ranchi", "Hindi", "2:55 PM", "06 December 2026", "ranchi-255-3.mp3"],
-      ["Mumbai", "Marathi", "3:00 PM", "06 December 2026", "mum-3.mp3"],
-      ["Shimla", "Hindi", "3:00 PM", "06 December 2026", "shia-udio.mp3"],
-      ["Guwahati", "Nepali", "3:15 PM", "06 December 2026", "Nepali-News.mp3"],
-      ["Guwahati", "Assamese", "6:45 PM", "05 December 2026", "guwahati-1845-2.mp3"],
-      ["Kurseong", "Nepali", "6:50 PM", "05 December 2026", "Kursong-1850.mp3"],
-      ["Gangtok", "Bhutia", "6:50 PM", "05 December 2026", "Bhutia-1.mp3"],
-      ["Ranchi", "Hindi", "7:00 PM", "05 December 2026", "Ranchi-1900.mp3"],
-      ["Sambalpur", "Sambalpuri", "7:02 PM", "05 December 2026", "Sambalpur-3.mp3"],
-      ["Sri Vijaya Puram", "Hindi", "7:05 PM", "05 December 2026", "Vijyapurm.mp3"],
-      ["Kohima", "Nagamese", "7:10 PM", "05 December 2026", "Nagamese-1910.mp3"],
-      ["Ahmedabad", "Gujarati", "7:10 PM", "05 December 2026", "Ahmdabd-1910-1.mp3"],
-      ["Leh", "Ladakhi", "7:15 PM", "05 December 2026", "Leh-1915.mp3"],
-      ["Kohima", "English", "7:20 PM", "05 December 2026", "Kohima-1920.mp3"],
-      ["Panaji", "Konkani", "7:20 PM", "05 December 2026", "Panaji-1920.mp3"],
-      ["Dehradun", "Kumauni", "7:30 PM", "05 December 2026", "kumauni-1.mp3"],
-      ["Bhuj", "Gujarati", "6:25 PM", "05 December 2026", "Bhuj-2.mp3"],
-      ["Chennai", "Tamil", "6:30 PM", "05 December 2026", "Chnei-1830.mp3"],
-      ["Thiruvananthapuram", "Malayalam", "6:30 PM", "05 December 2026", "Tipuram-1830-1.mp3"],
-      ["Dehradun", "Hindi", "6:30 PM", "05 December 2026", "Dehardun-1830-1.mp3"],
-      ["Jaipur", "Hindi", "6:30 PM", "05 December 2026", "jaipur-1830-2.mp3"],
-      ["Aizawl", "Mizo", "6:30 PM", "05 December 2026", "aizwalll.mp3"],
-      ["Gangtok", "Nepali", "6:40 PM", "05 December 2026", "Gang-Nepali-1840.mp3"],
-      ["Bengaluru", "Kannada", "6:40 PM", "05 December 2026", "bang-1840-2.mp3"],
-      ["Shillong", "Jaintia", "6:40 PM", "05 December 2026", "JAINTIA.mp3"],
-      ["Jaipur", "Rajasthani", "6:45 PM", "05 December 2026", "RAJASTHANI-2.mp3"],
-      ["Gangtok", "Lepcha", "6:45 PM", "05 December 2026", "Lepcha-3.mp3"],
-      ["Raipur", "Hindi", "6:45 PM", "05 December 2026", "Raipur-1845-1.mp3"],
-      ["Gorakhpur", "Hindi", "6:05 PM", "05 December 2026", "Gorakhpur.mp3"],
-      ["Shillong", "Garo", "6:05 PM", "05 December 2026", "GARO-1.mp3"],
-      ["Nagpur", "Marathi", "6:05 PM", "05 December 2026", "nagpur-2.mp3"],
-      ["Visakhapatnam", "Telugu", "6:10 PM", "05 December 2026", "Visakhapatnam-3.mp3"],
-      ["Chandigarh", "Hindi", "6:10 PM", "05 December 2026", "Chandigarh-1810.mp3"],
-      ["Pudducherry", "Tamil", "6:10 PM", "05 December 2026", "pondi-3.mp3"],
-      ["C S Nagar", "Marathi", "6:10 PM", "05 December 2026", "Sambhajinagar-.mp3"],
-      ["Raipur", "Chhattisgarh", "6:10 PM", "05 December 2026", "Chhattisgarhi-1810.mp3"],
-      ["Hyderabad", "Telugu", "6:10 PM", "05 December 2026", "hyd-1810-1.mp3"],
-      ["Jammu", "Dogri", "6:15 PM", "05 December 2026", "jammu-1815-3.mp3"],
-      ["Ahmedabad", "Sindhi", "6:15 PM", "05 December 2026", "Shindhi-1815.mp3"],
-      ["Jalandhar", "Punjabi", "6:20 PM", "05 December 2026", "Jalandhar-5.mp3"],
-      ["Srinagar", "Pahari", "4:20 PM", "05 December 2026", "PAHARI-1.mp3"],
-      ["Guwahati", "Bodo", "4:30 PM", "05 December 2026", "Bodo.mp3"],
-      ["Itanagar", "Hindi", "4:45 PM", "05 December 2026", "ita-hindi-3.mp3"],
-      ["Itanagar", "English", "4:55 PM", "05 December 2026", "ita-eng-2.mp3"],
-      ["Jammu", "Gojri", "5:00 PM", "05 December 2026", "jg-1.mp3"],
-      ["Srinagar", "Gojri", "5:50 PM", "05 December 2026", "Gojri-1750.mp3"],
-      ["Hyderabad", "Urdu", "5:50 PM", "05 December 2026", "hyd-1750.mp3"],
-      ["Shimla", "Hindi", "6:00 PM", "05 December 2026", "Shimal-1800.mp3"],
-      ["Dibrugarh", "Assamese", "6:00 PM", "05 December 2026", "Asamsese-dib.mp3"],
-      ["Pune", "Marathi", "6:00 PM", "05 December 2026", "Pune-1.mp3"],
-      ["Gorakhpur", "Bhojpuri", "6:00 PM", "05 December 2026", "Gorakh-Bhoj-1800.mp3"],
-      ["Kolkata", "Bengali", "1:40 PM", "05 December 2026", "kolkata-1340-1.mp3"],
-      ["Tiruchirapalli", "Tamil", "1:45 PM", "05 December 2026", "tirrr.mp3"],
-      ["Bhopal", "Hindi", "2:10 PM", "05 December 2026", "bhopal-1.mp3"],
-      ["Cuttack", "Odia", "2:32 PM", "05 December 2026", "cuttack.mp3"],
-      ["Mumbai", "Marathi", "3:00 PM", "05 December 2026", "mumbai.mp3"],
-      ["Guwahati", "Nepali", "3:15 PM", "05 December 2026", "Nepali-3.mp3"],
-      ["Guwahati", "Karbi", "3:45 PM", "05 December 2026", "karbi-2.mp3"],
-      ["Srinagar", "Urdu", "9:25 AM", "05 December 2026", "URDU-MORNING-NEWS-925.mp3"],
-      ["Srinagar", "Kashmiri", "9:20 AM", "05 December 2026", "KASHMIRI-MORNING-NEW920.mp3"],
-      ["C S Nagar", "Urdu", "9:00 AM", "05 December 2026", "urdu-aa-9-1.mp3"],
-      ["Patna", "Hindi", "8:47 AM", "05 December 2026", "patna-0840.mp3"],
-      ["Shillong", "English", "8:30 AM", "05 December 2026", "NORTH-EAST-8.mp3"],
-      ["Shillong", "Khasi", "7:45 AM", "05 December 2026", "MORNING-KHASI-N-2.mp3"],
-      ["Agartala", "Kokborok", "7:40 AM", "05 December 2026", "Audio-News-Kokborok-M.mp3"],
-      ["Kolkata", "Bengali", "7:35 AM", "05 December 2026", "bengali-0735.mp3"],
-      ["Agartala", "Bengali", "7:35 AM", "05 December 2026", "agartla-735.mp3"],
-      ["Silchar", "Bengali", "7:35 AM", "05 December 2026", "silxajhr-0735.mp3"],
-      ["Imphal", "Manipuri", "7:30 AM", "05 December 2026", "imp-730-1.mp3"],
-      ["Dharwad", "Kannada", "7:05 AM", "05 December 2026", "kanda-0705.mp3"],
-      ["Odia", "Odia", "7:05 AM", "05 December 2026", "oaid-0705.mp3"],
-      ["Vijayawada", "Telugu", "6:45 AM", "05 December 2026", "iajy-0645.mp3"],
-      ["Calicut", "Malayalam", "6:45 AM", "05 December 2026", "cali-645-2.mp3"],
-      ["Lucknow", "Hindi", "7:20 PM", "04 December 2026", "luck-2.mp3"],
-      ["Patna", "Maithili", "6:25 PM", "04 December 2026", "Maithili.mp3"],
-      ["Pune", "Maithili", "6:00 PM", "04 December 2026", "pune1800.mp3"],
-      ["Lucknow", "Urdu", "1:10 PM", "04 December 2026", "urdu-ll-110-1.mp3"],
-      ["Dehradun", "Garhwali", "6:50 PM", "01 December 2026", "Garhwaliii.mp3"],
-      ["Malayalam", "Malayalam", "12:30 PM", "30 November 2026", "malamyma-1230.mp3"],
-      ["Punjabi", "Punjabi", "8:30 AM", "28 November 2026", "Punjabi-0830-0840-27.mp3"],
-      ["Pudducherry", "Telugu", "6:10 PM", "13 November 2026", "pudu-yd-1810.mp3"],
-      ["Kannada", "Kannada", "2:30 PM", "11 November 2026", "Kannada-30.mp3"],
-      ["Marathi", "Marathi", "3:00 PM", "09 November 2026", "bbm.mp3"],
-      ["Guwahati", "Dibrugarh", "6:00 PM", "08 November 2026", "asam-dib.mp3"],
-      ["Gorakhpur", "Nagamese", "7:25 AM", "05 November 2026", "nagames-0725.mp3"],
-      ["Nepali", "Nepali", "7:25 PM", "02 November 2026", "nsd-ne5p-uad-1925.mp3"],
-      ["Srinagar", "Hindi", "7:05 PM", "02 November 2026", "sri-aud-1905.mp3"],
-      ["Sindhi", "Sindhi", "6:15 PM", "29 October 2026", "sindi-1815-1.mp3"],
-      ["Shillong", "Hindi", "8:30 AM", "12 October 2026", "shill-audio.mp3"],
-      ["Telugu", "Telugu", "8:30 PM", "05 October 2026", "vish-audio-1.mp3"],
-      ["Panaji", "Kumauni", "7:20 PM", "05 October 2026", "panj-id-1920.mp3"],
-      ["Kashmiri", "Kashmiri", "7:45 AM", "03 October 2026", "KASHMIRI-NSD-0745-1.mp3"],
-      ["Ahmedabad", "Odia", "2:30 PM", "27 September 2026", "ahme-1430-7.mp3"],
-      ["Tamil", "Tamil", "7:15 PM", "21 September 2026", "Tamil-1915-5.mp3"],
-      ["Mumbai", "Lepcha", "5:00 PM", "18 September 2026", "muuuuu.mp3"],
-      ["Jammu", "English", "4:55 PM", "17 September 2026", "ita-eng-2.mp3"]
-    ];
-
-    const EXCLUDED_LANGUAGES = new Set(['dibrugarh']);
-    const STORAGE_KEY = 'air_selected_lang';
-    const UPLOAD_ROOT = 'https://newsonair.gov.in/wp-content/uploads/';
-    const MONTH_MAP = {
-      January: '01', February: '02', March: '03', April: '04',
-      May: '05', June: '06', July: '07', August: '08',
-      September: '09', October: '10', November: '11', December: '12'
-    };
-
-    function format12Hour(timeStr) {
-      const s = (timeStr || '').trim();
-      const ampmMatch = s.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-      if (ampmMatch) {
-        const hour = parseInt(ampmMatch[1], 10);
-        const min = ampmMatch[2];
-        const period = ampmMatch[3].toUpperCase();
-        return `${hour}:${min} ${period}`;
-      }
-      const h24Match = s.match(/^(\d{1,2}):(\d{2})$/);
-      if (h24Match) {
-        let hour = parseInt(h24Match[1], 10);
-        const min = h24Match[2];
-        const period = hour >= 12 ? 'PM' : 'AM';
-        hour = hour % 12;
-        if (hour === 0) hour = 12;
-        return `${hour}:${min} ${period}`;
-      }
-      return s;
-    }
-
-    function toSortableTimestamp(timeStr, dateStr) {
-      const t12 = format12Hour(timeStr);
-      const tMatch = t12.match(/^(\d{1,2}):(\d{2})\s+(AM|PM)$/);
-      let hours = 0;
-      let minutes = 0;
-      if (tMatch) {
-        hours = parseInt(tMatch[1], 10);
-        minutes = parseInt(tMatch[2], 10);
-        if (tMatch[3] === 'PM' && hours !== 12) hours += 12;
-        if (tMatch[3] === 'AM' && hours === 12) hours = 0;
-      }
-      const dParts = (dateStr || '').trim().split(/\s+/);
-      const day = parseInt(dParts[0], 10) || 1;
-      const month = parseInt(MONTH_MAP[dParts[1]] || '01', 10);
-      const year = parseInt(dParts[2], 10) || 2026;
-      return new Date(year, month - 1, day, hours, minutes).getTime();
-    }
-
-    function getLatestBulletinsPerCityLang(list) {
-      const latestMap = new Map();
-      for (let i = 0; i < list.length; i++) {
-        const [city, lang, time, date, file] = list[i];
-        const cleanCity = (city || '').trim();
-        const cleanLang = (lang || '').trim();
-        if (!cleanLang || EXCLUDED_LANGUAGES.has(cleanLang.toLowerCase())) continue;
-
-        const time12 = format12Hour(time);
-        const ts = toSortableTimestamp(time12, date);
-        const key = `${cleanCity.toLowerCase()}__${cleanLang.toLowerCase()}`;
-
-        const existing = latestMap.get(key);
-        if (!existing || ts >= existing.ts) {
-          latestMap.set(key, {
-            item: [cleanCity, cleanLang, time12, (date || '').trim(), (file || '').trim()],
-            ts
-          });
-        }
-      }
-      return [...latestMap.values()]
-        .sort((a, b) => b.ts - a.ts)
-        .map((entry) => entry.item);
-    }
-
-    const bulletins = getLatestBulletinsPerCityLang(rawBulletins);
-
-    const modal = document.getElementById('langModal');
-    const openModalBtn = document.getElementById('openModalBtn');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const currentLangText = document.getElementById('currentLangText');
-    const bulletinList = document.getElementById('bulletinList');
-    const emptyMsg = document.getElementById('emptyMsg');
-    const langSearchInput = document.getElementById('langSearchInput');
-    const langChipContainer = document.getElementById('langChipContainer');
-
-    const uniqueLanguages = [...new Set(
-      bulletins
-        .map((b) => b[1])
-        .filter((l) => !EXCLUDED_LANGUAGES.has(l.toLowerCase()))
-    )].sort((a, b) => a.localeCompare(b));
-
-    function getAudioUrl(dateStr, fileName) {
-      const parts = dateStr.trim().split(/\s+/);
-      const month = MONTH_MAP[parts[1]] || '12';
-      const year = parts[2] || '2026';
-      return `${UPLOAD_ROOT}${year}/${month}/${fileName}`;
-    }
-
-    function formatCity(city) {
-      return city ? city.charAt(0).toUpperCase() + city.slice(1) : '';
-    }
-
-    function renderBulletins(lang) {
-      const activeLang = lang && EXCLUDED_LANGUAGES.has(lang.toLowerCase()) ? 'Assamese' : lang;
-      currentLangText.textContent = activeLang || 'All Languages';
-      const filtered = activeLang
-        ? bulletins.filter((b) => b[1].toLowerCase() === activeLang.toLowerCase())
-        : bulletins;
-
-      bulletinList.textContent = '';
-
-      if (!filtered.length) {
-        emptyMsg.style.display = 'block';
-        return;
-      }
-
-      emptyMsg.style.display = 'none';
-      const frag = document.createDocumentFragment();
-
-      for (let i = 0; i < filtered.length; i++) {
-        const [city, lName, time, date, file] = filtered[i];
-        const displayCity = formatCity(city);
-
-        const card = document.createElement('div');
-        card.className = 'bulletin-card';
-
-        const info = document.createElement('div');
-        info.className = 'bulletin-info';
-
-        const heading = document.createElement('div');
-        heading.className = 'bulletin-heading';
-        heading.textContent = displayCity;
-
-        const meta = document.createElement('div');
-        meta.className = 'bulletin-meta';
-
-        const badge = document.createElement('span');
-        badge.className = 'lang-badge';
-        badge.textContent = lName;
-
-        const sub = document.createElement('div');
-        sub.textContent = `• ${time} • ${date}`;
-
-        meta.append(badge, sub);
-        info.append(heading, meta);
-
-        const link = document.createElement('a');
-        link.className = 'play-icon-wrap';
-        link.href = getAudioUrl(date, file);
-        link.setAttribute('aria-label', `Play ${displayCity} ${lName}`);
-
-        const icon = document.createElement('div');
-        icon.className = 'play-icon';
-        link.appendChild(icon);
-
-        card.append(info, link);
-        frag.appendChild(card);
-      }
-
-      bulletinList.appendChild(frag);
-    }
-
-    function highlightActiveChip(activeLang) {
-      const chips = langChipContainer.children;
-      for (let i = 0; i < chips.length; i++) {
-        chips[i].classList.toggle('active', chips[i].dataset.lang === activeLang);
-      }
-    }
-
-    function renderChips(activeLang) {
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < uniqueLanguages.length; i++) {
-        const lang = uniqueLanguages[i];
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'lang-chip' + (lang === activeLang ? ' active' : '');
-        btn.dataset.lang = lang;
-        btn.textContent = lang;
-        frag.appendChild(btn);
-      }
-      langChipContainer.textContent = '';
-      langChipContainer.appendChild(frag);
-    }
-
-    function setModal(show) {
-      modal.classList.toggle('active', show);
-      if (show) {
-        langSearchInput.value = '';
-        filterChips('');
-      } else {
-        langSearchInput.blur();
-      }
-    }
-
-    function filterChips(query) {
-      const chips = langChipContainer.children;
-      for (let i = 0; i < chips.length; i++) {
-        const match = chips[i].dataset.lang.toLowerCase().includes(query);
-        chips[i].classList.toggle('is-hidden', !match);
-      }
-    }
-
-    langChipContainer.addEventListener('click', (e) => {
-      const chip = e.target.closest('.lang-chip');
-      const lang = chip && chip.dataset.lang;
-      if (lang) {
-        localStorage.setItem(STORAGE_KEY, lang);
-        highlightActiveChip(lang);
-        renderBulletins(lang);
-        setModal(false);
-      }
-    });
-
-    langSearchInput.addEventListener('input', (e) => {
-      filterChips(e.target.value.toLowerCase().trim());
-    });
-
-    openModalBtn.addEventListener('click', () => setModal(true));
-    closeModalBtn.addEventListener('click', () => setModal(false));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        setModal(false);
-      }
-    });
-
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const initialLang = (!saved || EXCLUDED_LANGUAGES.has(saved.toLowerCase())) ? 'Assamese' : saved;
-    if (saved && EXCLUDED_LANGUAGES.has(saved.toLowerCase())) {
-      localStorage.setItem(STORAGE_KEY, 'Assamese');
-    }
-    renderChips(initialLang);
-    renderBulletins(initialLang);
-    if (!saved) {
-      setModal(true);
-    }
-  </script>
-</body>
-</html>
+[
+  {
+    "channel": "indraprastha",
+    "time": "12:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "12:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "12:00 AM",
+    "title": "विविध भारती प्रोमो / वाद्यसंगीत"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "12:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "12:02 AM",
+    "title": "ZERO HOUR SHOW — Songs suitable for the Late Night Mood."
+  },
+  {
+    "channel": "indraprastha",
+    "time": "12:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "12:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "12:05 AM",
+    "title": "यादों की महफिल (Repeat of previous day progm)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "12:10 AM",
+    "title": "सुरों का सफ़रनामा - KAUSAR MUNIR"
+  },
+  {
+    "channel": "fm gold",
+    "time": "12:10 AM",
+    "title": "NISHIGANDHA - (SUPERHIT EVERGREENS FILM SONGS SUITABLE FOR THE NIGHT, SOOTHING, MELODIOUS AND SOULFUL NUMBERS)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "1:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "1:00 AM",
+    "title": "NEWS BULLETIN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "1:00 AM",
+    "title": "सुरीला सफर (Hit Film Songs Selected by Announcers on Duty) (Repeat of previous day progm)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "1:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "1:02 AM",
+    "title": "SUHANI RAAT (Soft Romantic Songs. mix basket of (90s) and new songs-non stop)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "1:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "1:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "1:10 AM",
+    "title": "गीत सुनहरे - Golden Era (फिल्म संगीत) OLD HINDI FILM SONGS OF GOLDEN ERA"
+  },
+  {
+    "channel": "fm gold",
+    "time": "1:10 AM",
+    "title": "GEET SUHANE - (OLD CLASSICS)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "2:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "2:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "2:00 AM",
+    "title": "सदाबहार नग्मे - फिल्मी गीत (Golden Hits from 1955 - 1965) (Repeat of previous day progm)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "2:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "2:02 AM",
+    "title": "BHULAYE NA BANE (Soft melodious songs-non stop)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "2:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "2:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "2:10 AM",
+    "title": "गीत बहार - FILM MUSIC (NON-STOP)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "2:10 AM",
+    "title": "RAAT SURMAYI (VARIETY OF SONGS THAT EXPRESS DIFFERENT EMOTIONS AND CATER TO VARIOUS OCCASIONS, INCLUDING LOVE, HEARTBREAK, AND MORE, ALL CONVEYED THROUGH MUSIC)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "3:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "3:00 AM",
+    "title": "NEWS BULLETIN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "3:00 AM",
+    "title": "सखी सहेली - 1) भ्रष्टाचार निरोध दिवस 2) बस कोई कहे: मै हूँ ना 3) साड़ियों का संसार: कोटपाड़ साड़ी (ओड़ीशा) 4) शब्द हमारा विचार आपके: कर्तव्य 5) व्यंजन: मटर के व्यंजन (WOMEN'S PROGM) (Repeat of previous day progm)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "3:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "3:02 AM",
+    "title": "MID NIGHT MELODIES (Non stop bollywood music)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "3:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "3:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "3:10 AM",
+    "title": "ग़ज़ल / गीत"
+  },
+  {
+    "channel": "fm gold",
+    "time": "3:10 AM",
+    "title": "HUMRAHI - HIT FILMI DUETS (OLD CLASSICS)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "4:00 AM",
+    "title": "Archana (Devotional Programme in Carnatic Style) DEVOTIONAL MUSIC BY DR. M. BALAMURALIKRISHNA"
+  },
+  {
+    "channel": "fm gold",
+    "time": "4:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "4:00 AM",
+    "title": "तराने नए पुराने (Nonstop Hindi Film Songs) (Repeat of previous day progm)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "4:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "4:02 AM",
+    "title": "SA RE GA MA (Morning Mood Songs - non stop)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "4:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "4:10 AM",
+    "title": "ARUNIMA (FILMI & NON-FILMI SOOTHING SONGS WITH POSITIVE REINFORCEMENT, POSITIVE THOUGHTS)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "4:20 AM",
+    "title": "भक्ति रसधार (फ़िल्मी और गैर फ़िल्मी भक्ति संगीत)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "4:50 AM",
+    "title": "वन्देमातरम / मंगल ध्वनि / कार्यक्रम विवरण"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "5:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "5:00 AM",
+    "title": "NEWS BULLETIN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "5:00 AM",
+    "title": "जागो सुबह हो गई"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "5:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "5:02 AM",
+    "title": "ARADHANA (Devotional songs - non stop)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "5:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "5:05 AM",
+    "title": "NEWS BULLETIN (ENGLISH)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "5:10 AM",
+    "title": "आओ योग करें (Yoga for Wellness) - योग: तितली अभ्यास क्रिया और दीर्घ श्वास प्रेक्षा"
+  },
+  {
+    "channel": "fm gold",
+    "time": "5:10 AM",
+    "title": "BHOR SUHANI - (SOOTHING FILM SONGS SUITABLE WITH VERY EARLY MORNING MOOD)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "5:20 AM",
+    "title": "देश भक्ति गीत - फिल्मों से - Dharti Maa Tujhe So So Parnaam"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "5:30 AM",
+    "title": "स्वर रंजनी (HINDUSANI CLASSICAL MUSIC) - SUNIL KUMAR - VOCAL - RAAG BHAIRAV"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "5:45 AM",
+    "title": "फिलर"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "5:50 AM",
+    "title": "संकेत धुन"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "5:52 AM",
+    "title": "वंदे मातरम"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "5:56 AM",
+    "title": "प्रारंभिक उद्घोषणा"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "5:57 AM",
+    "title": "मंगलध्वनी"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:00 AM",
+    "title": "हिंदी समाचार"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "6:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "6:02 AM",
+    "title": "SUPRABHAT (A compered programme to start the day on a positive note)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:05 AM",
+    "title": "वंदनवार / चिंतन"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:10 AM",
+    "title": "वंदना (PROG. BASED ON MANTRA VANDANA DEVOTIONAL SONGS PATRIOTIC, BHAJAN, SHABAD, NAAT)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:10 AM",
+    "title": "ARPAN - (DEVOTIONAL SONGS WITH POSITIVE INSPIRATIONAL THOUGHTS)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:30 AM",
+    "title": "झरोखा (रूपरेखा)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:35 AM",
+    "title": "श्रीराम चरित मानस (भाग - 398) (DEVOTIONAL)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:40 AM",
+    "title": "चिंतन - श्रीकृष्ण - नीति, राजनीति और अध्यात्म का समन्वय"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:44 AM",
+    "title": "Shri Ram Charit Manas Gaan - किष्किन्धा कांड - भाग 06"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:45 AM",
+    "title": "किष्किंधा कांड भाग - 01"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:45 AM",
+    "title": "संगीत सरिता - श्रृंखला: भारतीय ताल वाद्य और फिल्म संगीत (कलाकार: तबला वादक और संगीतकार बालकृष्ण अय्यर, भाग - 2)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:55 AM",
+    "title": "NEWS IN SANSKRIT"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:55 AM",
+    "title": "NEWS IN SANSKRIT"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "7:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "7:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "7:00 AM",
+    "title": "भूले बिसरे गीत (Old & Vintage songs of 1940-1960)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "7:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "7:02 AM",
+    "title": "GOOD MORNING DELHI / NCR (Morning Informative Programme covering important topics)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "7:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "7:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "7:10 AM",
+    "title": "SANGEETIKA - Shruti Sargam - Bhajan"
+  },
+  {
+    "channel": "fm gold",
+    "time": "7:10 AM",
+    "title": "गोल्ड सुप्रभात (OPENING WITH PROGRAMMES HIGHLIGHTS, MORNING INFORMATION WITH EMPHASIS ON YOG & EXERCISES)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "7:30 AM",
+    "title": "गीतों भरी Good Morning (Based on Film Music)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "7:30 AM",
+    "title": "AAJ SAVERE (NSD - Billingual)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "7:30 AM",
+    "title": "हम है राही प्यार के (Golden duets songs 1960-1990)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "8:00 AM",
+    "title": "News in Hindi - Samachaar Prabhaat"
+  },
+  {
+    "channel": "fm gold",
+    "time": "8:00 AM",
+    "title": "HINDI NEWS समाचार प्रभात"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "8:00 AM",
+    "title": "समाचार प्रभात"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "8:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "8:02 AM",
+    "title": "GOOD MORNING DELHI / NCR (Latest city happenings and important news from news paper)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "8:15 AM",
+    "title": "News in English - Morning News"
+  },
+  {
+    "channel": "fm gold",
+    "time": "8:15 AM",
+    "title": "NEWS IN ENGLISH - MORNING NEWS"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "8:15 AM",
+    "title": "त्रिवेणी (FILM SONGS & MUSIC BASED PROGM)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "8:30 AM",
+    "title": "NEWS IN URDU"
+  },
+  {
+    "channel": "fm gold",
+    "time": "8:30 AM",
+    "title": "NEWS BULLETIN URDU"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "8:30 AM",
+    "title": "चित्रलोक (Hit film songs: 2011- Till date)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "8:45 AM",
+    "title": "स्वर गंगा - शास्त्रीय संगीत (Hindustani Classical Music) - Vocal Recital by Avinash Kumar, Raag Alhaiya Bilawal"
+  },
+  {
+    "channel": "fm gold",
+    "time": "8:45 AM",
+    "title": "MUSICAL DILLAGI - (SPECIAL SHOW ON A PARTICULAR ISSUE OR CAMPAIGN)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "9:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "9:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "9:02 AM",
+    "title": "DIL KE TARANE GAANE NAYE PURANE (Nonstop latest bollywood numbers with three songs from old classics)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "9:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "9:10 AM",
+    "title": "MUSICAL DILLAGI - स्माइल (SMILE) योजना / Human Rights Day / Birth Anniversary of Chakravarti Rajagopalachari"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "9:15 AM",
+    "title": "उद्योग पत्रिका - विकास के लिए आवश्यक रणनीतिक प्रबंधन और कॉर्पोरेट गवर्नेस"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "9:30 AM",
+    "title": "मिटटी दी महक - पंजाबी कार्यक्रम (Human Rights Day)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "9:30 AM",
+    "title": "आज के फ़नकार - फिल्मकार अशोक कुमार"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "10:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "10:00 AM",
+    "title": "पिटारा : आज के मेहमान - कुश्ती खिलाड़ी संग्राम सिंह से जी श्याम की बातचीत (भाग 2) (Repeat of previous day progm)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "10:00 AM",
+    "title": "News Headlines in English (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "10:02 AM",
+    "title": "WESTERN MUSIC: (MATCHLESS MUSIC HOUR)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "10:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "10:10 AM",
+    "title": "फिल्म संगीत आप की पसंद"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:10 AM",
+    "title": "VISHWA DARPAN"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:20 AM",
+    "title": "WORLD NEWS"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:30 AM",
+    "title": "VISHLESHAN (REPEAT BROADCAST)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:40 AM",
+    "title": "DIL KA MAILBOX (REQUEST BASED)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "11:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "11:00 AM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "11:00 AM",
+    "title": "मनचाहे गीत (LISTENERS CHOICE SONGS THROUGH LETTER)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "11:00 AM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "11:02 AM",
+    "title": "BOLLYWOOD TRAILS (Bollywood updates and songs.)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "11:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "11:05 AM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "11:10 AM",
+    "title": "स्वरांजली - VOCAL RENDITION BY NILA SINHA ROY"
+  },
+  {
+    "channel": "fm gold",
+    "time": "11:10 AM",
+    "title": "तस्वीर - आगरा (उत्तर प्रदेश) (BASED ON EK BHARAT SHRESHTH BHARAT)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "12:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "12:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "12:00 PM",
+    "title": "हिंदी समाचार"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "12:00 PM",
+    "title": "News Headlines in English (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "12:02 PM",
+    "title": "WESTERN MUSIC: (PLAY IT COOL)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "12:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "12:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "12:05 PM",
+    "title": "यादों की महफ़िल (Film Songs)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "12:10 PM",
+    "title": "महिला कार्यक्रम - विश्व मानवाधिकार दिवस / जयंती चक्रवर्ती राजगोपालाचारी / रामेश्वरी नेहरू"
+  },
+  {
+    "channel": "fm gold",
+    "time": "12:10 PM",
+    "title": "AKASHVANI FM GOLD WOMEN & FAMILY SHOW - GHAR AANGAN"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "1:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "1:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "1:00 PM",
+    "title": "सुरीला सफर (Progm based on FB replies & interaction)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "1:00 PM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "1:02 PM",
+    "title": "MERAWALA SONG (Song requests by the listeners)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "1:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "1:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "1:10 PM",
+    "title": "एक ही फिल्म से - AAMRAPALI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "1:10 PM",
+    "title": "कलाकार बेमिसाल - अभिनेता अशोक कुमार"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "1:40 PM",
+    "title": "NEWS IN PUNJABI"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "1:50 PM",
+    "title": "NEWS IN URDU"
+  },
+  {
+    "channel": "fm gold",
+    "time": "1:50 PM",
+    "title": "Urdu Samachar"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "2:00 PM",
+    "title": "MID DAY NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "2:00 PM",
+    "title": "MID DAY NEWS (English)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "2:00 PM",
+    "title": "त्रिवेणी (Repeat of Morning)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "2:00 PM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "2:02 PM",
+    "title": "AASHIYANA (Akshay Vat - Programme based on senior citizens / SPONSORED PROGRAMME - 'NCERT')"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "2:15 PM",
+    "title": "MID DAY NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "2:15 PM",
+    "title": "DOPAHAR SAMACHAAR (Hindi)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "2:15 PM",
+    "title": "दोपहर समाचार"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "2:30 PM",
+    "title": "एक ही कलाकार - RATI AGNIHOTRI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "2:30 PM",
+    "title": "SANGEET.COM - (MUSIC BASED THEME LIVE COMPERING BY PRESENTERS)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "2:30 PM",
+    "title": "सदाबहार नग्मे - फिल्मी गीत (Hits From 1960 - 2000)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "3:00 PM",
+    "title": "स्वर माधुरी (कर्नाटक संगीत) - FLUTE RECITAL / G RAGHURAMAN / RAGAM MADHYAMAVATI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "3:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "3:00 PM",
+    "title": "सखी सहेली - 1) धुंध में खोता आसमान, खतरे में हमारी साँसे 2) पद्मश्री मैरी क्लबवाला जाधव 3) अंतर्राष्ट्रीय मानवाधिकार दिवस 4) मुझे कुछ कहना है: \"अकेलापन\" (WOMEN'S PROGM)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "3:00 PM",
+    "title": "RADIO DOCTOR (LIVE PHONE-IN: TOPIC - Affordable Health Care)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "3:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "3:10 PM",
+    "title": "MANBHAVAN (REQUEST SHOW)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "3:30 PM",
+    "title": "URDU MAJLIS - Andaz-e-Nazar (Discussion: Adabi Sahafat Nayi Sadi Mein / Human Rights Day)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "4:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "4:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "4:00 PM",
+    "title": "पिटारा : विविधा - \"कुदरत के रंग बच्चों के संग\""
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "4:00 PM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "4:02 PM",
+    "title": "SANDESH TO SOLDIERS (Guest: Commander Ved Vrat Gulati, Indian Naval Veteran)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "4:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "4:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "4:10 PM",
+    "title": "गुमशुदा व्यक्तियों के सम्बन्ध में सूचना / कार्यक्रम विवरण / प्रोमो / जिंगल"
+  },
+  {
+    "channel": "fm gold",
+    "time": "4:10 PM",
+    "title": "Film Songs with Promos/Jingles/Traffic Updates/Spots etc."
+  },
+  {
+    "channel": "indraprastha",
+    "time": "4:15 PM",
+    "title": "YUVVANI LIVE"
+  },
+  {
+    "channel": "fm gold",
+    "time": "4:20 PM",
+    "title": "EMPLOYMENT NEWS (ENGLISH) AND ROZGAR SAMACHAR (HINDI)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "4:30 PM",
+    "title": "PARIKRAMA (All 7 Days) (NSD - Billingual)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "5:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "5:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "5:00 PM",
+    "title": "छायागीत (ANNOUNCERS CHOICE) (Repeat of previous day progm)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "5:00 PM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "5:02 PM",
+    "title": "CITYLIGHTS (Round up of events in city, Traffic updates and other info)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "5:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "5:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "5:10 PM",
+    "title": "लोक संगीत का कार्यक्रम लोक रंजनी"
+  },
+  {
+    "channel": "fm gold",
+    "time": "5:10 PM",
+    "title": "गाते गुनगुनाते (MELODIOUS OLD CLASSICS OF 80'S & 90'S ERA)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "5:30 PM",
+    "title": "दैनिक कार्यक्रम - खेल खिलाड़ी"
+  },
+  {
+    "channel": "fm gold",
+    "time": "5:30 PM",
+    "title": "NORTH EAST DIARY (RECORDED) (THURSDAY)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "5:30 PM",
+    "title": "तराने नए पुराने (New & Old Film Songs)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:00 PM",
+    "title": "हिन्दी समाचार"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "6:00 PM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "6:02 PM",
+    "title": "MESSAGE MASALA MIX (Audience engagement through Whatsapp over a topic)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:05 PM",
+    "title": "तराने नए पुराने (Contd...) (Non Stop New & Old Film Songs)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:10 PM",
+    "title": "SCIENCE TALK - Powering Viksit Bharat through indigenous innovation"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:10 PM",
+    "title": "VISHLESHAN (RECORDED PROG.)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:20 PM",
+    "title": "NEWS IN SANSKRIT"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:20 PM",
+    "title": "NEWS IN SANSKRIT"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "6:30 PM",
+    "title": "कार्यक्रम - ग्राम संसार (चर्चा: चक्रवर्ती राजगोपालाचारी की जयंती / मानवाधिकार दिवस)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "6:30 PM",
+    "title": "MARKET MANTRA"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:30 PM",
+    "title": "झरोखा (रूपरेखा) (PROGRAMME SUMMERY)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:35 PM",
+    "title": "संध्या रंजन (चित्रपट संगीत) (FILM SONGS)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "6:45 PM",
+    "title": "संगीत सरिता - श्रृंखला: भारतीय ताल वाद्य और फिल्म संगीत (कलाकार: तबला वादक और संगीतकार बालकृष्ण अय्यर, भाग - 2)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "7:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "7:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "7:00 PM",
+    "title": "जयमाला (PROGM BASED ON FILM SONGS FOR SOLDIERS)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "7:00 PM",
+    "title": "News Headlines in English (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "7:02 PM",
+    "title": "WESTERN MUSIC (Hits And Memories)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "7:05 PM",
+    "title": "किसान वाणी (विषय: रबी फसलों में समेकित खरपतवार प्रबंधन)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "7:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "7:10 PM",
+    "title": "SURKHIYON MEIN (RECORDED)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "7:25 PM",
+    "title": "SAANJH DHALE - (OLD FORGOTTEN SONGS AND THE SWEET MEMORIES ASSOCIATED WITH THEM)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "7:35 PM",
+    "title": "ग़ज़ल / क़व्वाली"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "7:45 PM",
+    "title": "PRADESHIK SAMACHAR (Regional News)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "7:45 PM",
+    "title": "PRADESHIK SAMACHAAR"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "7:45 PM",
+    "title": "इंद्रधनुष : इनसे मिलिये - लेखक, निर्माता एवं अभिनेता रवि यादव से मन्दाकिनी जोशी की बातचीत (भाग - 2)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "8:00 PM",
+    "title": "Radio Report on the National Human Rights Day-2026"
+  },
+  {
+    "channel": "fm gold",
+    "time": "8:00 PM",
+    "title": "RADIO REPORT ON THE CELEBRATION OF NATIONAL HUMAN RIGHTS DAY 2026"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "8:00 PM",
+    "title": "हवामहल - झलकी: मुझे नहीं मालूम (SKIT & SHORT PLAY)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "8:00 PM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "8:02 PM",
+    "title": "MUSIC MASTI (Non-Stop dance Hits)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "8:30 PM",
+    "title": "गीत मालिका - फिल्म संगीत"
+  },
+  {
+    "channel": "fm gold",
+    "time": "8:30 PM",
+    "title": "SPORTS SCAN (All 7 Days)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "8:15 PM",
+    "title": "चित्रलोक (NEW & SUBJECT BASED SONGS)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "8:45 PM",
+    "title": "Hindi News - SAMACHAAR SANDHYAA"
+  },
+  {
+    "channel": "fm gold",
+    "time": "8:45 PM",
+    "title": "SAMACHAR SANDHYA (Hindi)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "8:45 PM",
+    "title": "समाचार संध्या"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "9:00 PM",
+    "title": "English News - EVENING NEWS"
+  },
+  {
+    "channel": "fm gold",
+    "time": "9:00 PM",
+    "title": "NEWS AT NINE (English)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "9:00 PM",
+    "title": "आप के लिए (Film Songs)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "9:00 PM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "9:02 PM",
+    "title": "AAPKI YAAD AATI RAHI (Numbers from 1990's and onwards with minimum compering)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "9:15 PM",
+    "title": "NEWS IN URDU"
+  },
+  {
+    "channel": "fm gold",
+    "time": "9:15 PM",
+    "title": "SPOT LIGHT (RECORDED)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "9:30 PM",
+    "title": "Countrywide (2130-2145) / Insights (2145-2200)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "9:30 PM",
+    "title": "COUNTRYWIDE (RECORDED)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "9:30 PM",
+    "title": "आज के फ़नकार - पार्श्वगायिका सुलोचना चव्हाण कदम"
+  },
+  {
+    "channel": "fm gold",
+    "time": "9:45 PM",
+    "title": "INSIGHTS (RECORDED)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "10:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "10:00 PM",
+    "title": "छायागीत (ANNOUNCER CHOICE PROGM)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "10:00 PM",
+    "title": "News Headlines in English (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "10:02 PM",
+    "title": "WESTERN MUSIC (All That Jazz)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "10:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "10:10 PM",
+    "title": "GULDASTA - Priyanka - Ghazal"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:10 PM",
+    "title": "VISHWA DARPAN"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:20 PM",
+    "title": "WORLD NEWS"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "10:30 PM",
+    "title": "हिंदुस्तानी शास्त्रीय संगीत - Vocal Recital by Pt. Rajendra Singh, Raag Bageshree"
+  },
+  {
+    "channel": "fm gold",
+    "time": "10:30 PM",
+    "title": "हरसिंगार - (COMPERED PROGRAMME WITH ROMANTIC FILM SONGS)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "10:30 PM",
+    "title": "ढलती जाए रात (SOFT ROMANTIC SONGS FROM FILMS)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "11:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "fm gold",
+    "time": "11:00 PM",
+    "title": "NEWS IN HINDI"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "11:00 PM",
+    "title": "मनचाहे गीत (LISTENERS CHOICE SONGS THROUGH LETTER) (Repeat of 11.00 am progm)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "11:00 PM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "11:02 PM",
+    "title": "RANGE- MEHFIL (Ghazal based program)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "11:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "fm gold",
+    "time": "11:05 PM",
+    "title": "NEWS IN ENGLISH"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "11:10 PM",
+    "title": "फिल्म संगीत - आप की फरमाइश"
+  },
+  {
+    "channel": "fm gold",
+    "time": "11:10 PM",
+    "title": "MARKET MANTRA (REPEAT BROADCAST)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "11:40 PM",
+    "title": "VISHLESHAN (REPEAT BROADCAST)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "11:50 PM",
+    "title": "GEET MERE MANMEET - (NONSTOP EVERGREEN OLD FILM HITS FROM GOLDENERA)"
+  }
+]
