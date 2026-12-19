@@ -161,7 +161,7 @@ background:rgba(11,19,34,.97);border-bottom:1px solid var(--border);position:sti
         </a>
       </div>
     </div>
-    <div class="cs-note" id="cNote">IND vs SL · 2nd ODI · Today, 2 PM</div>
+    <div class="cs-note" id="cNote">IND vs SL · 3rd ODI · Today, 2 PM</div>
     <div class="cs-teams-wrapper">
       <div class="cs-team-line">
         <div class="cs-team-left">
@@ -380,10 +380,10 @@ if (sForm) {
 // MANUAL MATCH DATA (Automatically switches to API once match start time is reached)
 const MANUAL_CRICKET_MATCH = {
   enabled: true,
-  startTimeMs: Date.UTC(2026, 11, 16, 8, 30, 0), // 16 Dec 2026, 2:00 PM IST (08:30 UTC)
+  startTimeMs: Date.UTC(2026, 11, 19, 8, 30, 0), // 19 Dec 2026, 2:00 PM IST (08:30 UTC)
   statusType: "upcoming", // "live" | "stumps" | "break" | "completed" | "upcoming"
   statusText: "UPCOMING",
-  note: "IND vs SL · 2nd ODI · Today, 2 PM",
+  note: "IND vs SL · 3rd ODI · Today, 2 PM",
   teamA: { name: "India", score: "Yet to bat" },
   teamB: { name: "Sri Lanka", score: "Yet to bat" }
 };
@@ -393,8 +393,8 @@ function isMatchTimeReached() {
   return Date.now() >= MANUAL_CRICKET_MATCH.startTimeMs;
 }
 
-// CRICKET SCORE ENGINE — IND vs SL, 2nd ODI, Today, 2 PM
-const CRICKET_API = "https://bdcr.aminurmarch.workers.dev/?id=96255";
+// CRICKET SCORE ENGINE — IND vs SL, 3rd ODI, Today, 2 PM
+const CRICKET_API = "https://bdcr.aminurmarch.workers.dev/?id=96256";
 
 function formatTeamScore(score) {
   if (!score || typeof score !== "object") return "Yet to bat";
@@ -490,7 +490,7 @@ function applyManualMatchData() {
     nameB: m.teamB?.name || "Sri Lanka",
     scoreA: m.teamA?.score || "Yet to bat",
     scoreB: m.teamB?.score || "Yet to bat",
-    note: m.note || "IND vs SL · 2nd ODI · Today, 2 PM",
+    note: m.note || "IND vs SL · 3rd ODI · Today, 2 PM",
     statusType: m.statusType || "upcoming",
     statusText: m.statusText || "UPCOMING"
   });
@@ -605,7 +605,7 @@ async function fetchMatchScore() {
     );
 
     const rawNote = d.announcement1 || d.status_note || d.status_str || "";
-    const defaultSchedule = "IND vs SL · 2nd ODI · Today, 2 PM";
+    const defaultSchedule = "IND vs SL · 3rd ODI · Today, 2 PM";
 
     let noteText;
     if (!isLive && !isEnd) {
