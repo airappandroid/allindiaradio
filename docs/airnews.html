@@ -176,25 +176,438 @@
   <script>
     const rawBulletins = [
     [
-        "Ahmedabad",
-        "Gujarati",
-        "2:30 PM",
+        "Guwahati",
+        "Assamese",
+        "9:25 PM",
         "22 December 2026",
-        "Ahmedabad-5.mp3"
+        "Assamese-2115.mp3"
     ],
     [
-        "Bengaluru",
-        "Kannada",
-        "2:30 PM",
+        "Agartala",
+        "Bengali",
+        "7:55 PM",
         "22 December 2026",
-        "Bangalore-2.mp3"
+        "agr-uadio.mp3"
+    ],
+    [
+        "Kolkata",
+        "Bengali",
+        "7:50 PM",
+        "22 December 2026",
+        "1950-audio-bengali.mp3"
+    ],
+    [
+        "Itanagar",
+        "English",
+        "7:50 PM",
+        "22 December 2026",
+        "eng-ita-7.mp3"
+    ],
+    [
+        "Shimla",
+        "Hindi",
+        "7:45 PM",
+        "22 December 2026",
+        "shimla-1945-9.mp3"
+    ],
+    [
+        "Agartala",
+        "Kokborok",
+        "7:45 PM",
+        "22 December 2026",
+        "Audio-News-Kokborok-Evening.mp3"
+    ],
+    [
+        "Silchar",
+        "Bengali",
+        "7:45 PM",
+        "22 December 2026",
+        "silchar-audio.mp3"
+    ],
+    [
+        "Itanagar",
+        "Hindi",
+        "7:45 PM",
+        "22 December 2026",
+        "hindi-ita-9.mp3"
+    ],
+    [
+        "Srinagar",
+        "Urdu",
+        "7:40 PM",
+        "22 December 2026",
+        "URDU-sri-2.mp3"
+    ],
+    [
+        "Srinagar",
+        "Kashmiri",
+        "7:30 PM",
+        "22 December 2026",
+        "KASHMIRI-sri-2.mp3"
+    ],
+    [
+        "Patna",
+        "Hindi",
+        "7:30 PM",
+        "22 December 2026",
+        "PRADESHIK-audio-ptna-1930.mp3"
+    ],
+    [
+        "Imphal",
+        "Manipuri",
+        "7:30 PM",
+        "22 December 2026",
+        "imphal-audio-1930.mp3"
+    ],
+    [
+        "Dehradun",
+        "Kumauni",
+        "7:30 PM",
+        "22 December 2026",
+        "kumouni-1.mp3"
+    ],
+    [
+        "Lucknow",
+        "Urdu",
+        "7:20 PM",
+        "22 December 2026",
+        "luck-audio-2.mp3"
+    ],
+    [
+        "Kohima",
+        "English",
+        "7:20 PM",
+        "22 December 2026",
+        "RNU-Kohima-Bulletin-Evening-Audio-English-News-1920.mp3"
+    ],
+    [
+        "panaji",
+        "Konkani",
+        "7:20 PM",
+        "22 December 2026",
+        "Panaji-Regional-1920-audio.mp3"
+    ],
+    [
+        "Leh",
+        "Ladakhi",
+        "7:15 PM",
+        "22 December 2026",
+        "leh-4.mp3"
+    ],
+    [
+        "Ahmedabad",
+        "Gujarati",
+        "7:10 PM",
+        "22 December 2026",
+        "ahmdabda-udio.mp3"
     ],
     [
         "Bhopal",
         "Hindi",
-        "2:10 PM",
+        "7:10 PM",
         "22 December 2026",
-        "bhopal-audio-4.mp3"
+        "bhopal-1910-9.mp3"
+    ],
+    [
+        "Kohima",
+        "Nagamese",
+        "7:10 PM",
+        "22 December 2026",
+        "Evening-Audio-Nagamese-News-1910.mp3"
+    ],
+    [
+        "Sri Vijaya Puram",
+        "Hindi",
+        "7:05 PM",
+        "22 December 2026",
+        "port-1.mp3"
+    ],
+    [
+        "Sambalpur",
+        "Sambalpuri",
+        "7:02 PM",
+        "22 December 2026",
+        "SAMBALPURI-NEWS.mp3"
+    ],
+    [
+        "Ranchi",
+        "Hindi",
+        "7:00 PM",
+        "22 December 2026",
+        "ranchi-audio-1900-1.mp3"
+    ],
+    [
+        "Mumbai",
+        "Marathi",
+        "7:00 PM",
+        "22 December 2026",
+        "Mumbai-19-4.mp3"
+    ],
+    [
+        "Kurseong",
+        "Nepali",
+        "6:50 PM",
+        "22 December 2026",
+        "kur1850.mp3"
+    ],
+    [
+        "Gangtok",
+        "Bhutia",
+        "6:50 PM",
+        "22 December 2026",
+        "Bhutia-8.mp3"
+    ],
+    [
+        "Raipur",
+        "Hindi",
+        "6:45 PM",
+        "22 December 2026",
+        "Raipur-2.mp3"
+    ],
+    [
+        "Cuttack",
+        "Odia",
+        "6:45 PM",
+        "22 December 2026",
+        "CUTTACK-re.mp3"
+    ],
+    [
+        "Jaipur",
+        "Rajasthani",
+        "6:45 PM",
+        "22 December 2026",
+        "RAJASTHANI-5.mp3"
+    ],
+    [
+        "Gangtok",
+        "Lepcha",
+        "6:45 PM",
+        "22 December 2026",
+        "Lepcha-13.mp3"
+    ],
+    [
+        "Bengaluru",
+        "Kannada",
+        "6:40 PM",
+        "22 December 2026",
+        "bang-1840-6.mp3"
+    ],
+    [
+        "Shillong",
+        "Jaintia",
+        "6:40 PM",
+        "22 December 2026",
+        "JAINTIA-NEWS-1840.mp3"
+    ],
+    [
+        "Gangtok",
+        "Nepali",
+        "6:40 PM",
+        "22 December 2026",
+        "Nepali-gang-1.mp3"
+    ],
+    [
+        "Dehradun",
+        "Hindi",
+        "6:30 PM",
+        "22 December 2026",
+        "dehra-1.mp3"
+    ],
+    [
+        "Jaipur",
+        "Hindi",
+        "6:30 PM",
+        "22 December 2026",
+        "japur-1830.mp3"
+    ],
+    [
+        "Thiruvananthapuram",
+        "Malayalam",
+        "6:30 PM",
+        "22 December 2026",
+        "Tpuram-6.mp3"
+    ],
+    [
+        "Aizawl",
+        "Mizo",
+        "6:30 PM",
+        "22 December 2026",
+        "mizo-1.mp3"
+    ],
+    [
+        "Chennai",
+        "Tamil",
+        "6:30 PM",
+        "22 December 2026",
+        "REGIONAL-NEWS-chenni.mp3"
+    ],
+    [
+        "Bhuj",
+        "Gujarati",
+        "6:25 PM",
+        "22 December 2026",
+        "BHUJ-6.mp3"
+    ],
+    [
+        "Patna",
+        "Maithili",
+        "6:25 PM",
+        "22 December 2026",
+        "Maithili-2.mp3"
+    ],
+    [
+        "Jalandhar",
+        "Punjabi",
+        "6:20 PM",
+        "22 December 2026",
+        "Jalandhar-12.mp3"
+    ],
+    [
+        "Jammu",
+        "Dogri",
+        "6:15 PM",
+        "22 December 2026",
+        "jammu-1815-11.mp3"
+    ],
+    [
+        "Ahmedabad",
+        "Sindhi",
+        "6:15 PM",
+        "22 December 2026",
+        "Sindhii-1.mp3"
+    ],
+    [
+        "Hyderabad",
+        "Telugu",
+        "6:10 PM",
+        "22 December 2026",
+        "Hyderabad-7.mp3"
+    ],
+    [
+        "Chandigarh",
+        "Hindi",
+        "6:10 PM",
+        "22 December 2026",
+        "chnda-udio.mp3"
+    ],
+    [
+        "C S Nagar",
+        "Marathi",
+        "6:10 PM",
+        "22 December 2026",
+        "Csn-2.mp3"
+    ],
+    [
+        "Raipur",
+        "Chhattisgarh",
+        "6:10 PM",
+        "22 December 2026",
+        "Chht.mp3"
+    ],
+    [
+        "Visakhapatnam",
+        "Telugu",
+        "6:10 PM",
+        "22 December 2026",
+        "Visakhapatnam-15.mp3"
+    ],
+    [
+        "Pudducherry",
+        "Tamil",
+        "6:10 PM",
+        "22 December 2026",
+        "pondi-9.mp3"
+    ],
+    [
+        "Gorakhpur",
+        "Hindi",
+        "6:05 PM",
+        "22 December 2026",
+        "Gorakhpur-13.mp3"
+    ],
+    [
+        "Nagpur",
+        "Marathi",
+        "6:05 PM",
+        "22 December 2026",
+        "ngpur-1.mp3"
+    ],
+    [
+        "Shillong",
+        "Garo",
+        "6:05 PM",
+        "22 December 2026",
+        "GARO-NEWS.mp3"
+    ],
+    [
+        "Pune",
+        "Marathi",
+        "6:00 PM",
+        "22 December 2026",
+        "punee-1.mp3"
+    ],
+    [
+        "Dibrugarh",
+        "Assamese",
+        "6:00 PM",
+        "22 December 2026",
+        "dibru-8.mp3"
+    ],
+    [
+        "Gorakhpur",
+        "Bhojpuri",
+        "6:00 PM",
+        "22 December 2026",
+        "go-audio-7.mp3"
+    ],
+    [
+        "Hyderabad",
+        "Urdu",
+        "5:50 PM",
+        "22 December 2026",
+        "URDU-2.mp3"
+    ],
+    [
+        "Srinagar",
+        "Gojri",
+        "5:50 PM",
+        "22 December 2026",
+        "GOJRI-NEWS-1750.mp3"
+    ],
+    [
+        "Jammu",
+        "Gojri",
+        "5:00 PM",
+        "22 December 2026",
+        "GOJRI-2.mp3"
+    ],
+    [
+        "Guwahati",
+        "Bodo",
+        "4:30 PM",
+        "22 December 2026",
+        "Bodo-4.mp3"
+    ],
+    [
+        "Srinagar",
+        "Pahari",
+        "4:20 PM",
+        "22 December 2026",
+        "PAHARI-5.mp3"
+    ],
+    [
+        "Guwahati",
+        "Karbi",
+        "3:45 PM",
+        "22 December 2026",
+        "Karbi-News-2.mp3"
+    ],
+    [
+        "Guwahati",
+        "Nepali",
+        "3:15 PM",
+        "22 December 2026",
+        "Nepali-News-4.mp3"
     ],
     [
         "Tiruchirapalli",
@@ -204,95 +617,11 @@
         "Trichy-2.mp3"
     ],
     [
-        "Kolkata",
-        "Bengali",
-        "1:40 PM",
-        "22 December 2026",
-        "Kolkata-11.mp3"
-    ],
-    [
         "Vijayawada",
         "Telugu",
         "1:20 PM",
         "22 December 2026",
         "Vijayawada-1320-2.mp3"
-    ],
-    [
-        "Ranchi",
-        "Hindi",
-        "1:10 PM",
-        "22 December 2026",
-        "ranchi1310-2.mp3"
-    ],
-    [
-        "Jalandhar",
-        "Punjabi",
-        "1:10 PM",
-        "22 December 2026",
-        "jala-110-2.mp3"
-    ],
-    [
-        "Hyderabad",
-        "Telugu",
-        "1:10 PM",
-        "22 December 2026",
-        "TELUGU-NEWS-BULLETI.mp3"
-    ],
-    [
-        "Lucknow",
-        "Urdu",
-        "1:10 PM",
-        "22 December 2026",
-        "urdu-ll-1310.mp3"
-    ],
-    [
-        "Dehradun",
-        "Hindi",
-        "1:05 PM",
-        "22 December 2026",
-        "Dehradun-1305-2.mp3"
-    ],
-    [
-        "Chandigarh",
-        "Hindi",
-        "1:05 PM",
-        "22 December 2026",
-        "chan-1305-2.mp3"
-    ],
-    [
-        "Jaipur",
-        "Hindi",
-        "1:00 PM",
-        "22 December 2026",
-        "jai-13-1.mp3"
-    ],
-    [
-        "C S Nagar",
-        "Marathi",
-        "1:00 PM",
-        "22 December 2026",
-        "mm-aa-13-3.mp3"
-    ],
-    [
-        "Srinagar",
-        "Kashmiri",
-        "12:35 PM",
-        "22 December 2026",
-        "sri-kashmiri-1.mp3"
-    ],
-    [
-        "Srinagar",
-        "Urdu",
-        "12:30 PM",
-        "22 December 2026",
-        "sri-urdu1230.mp3"
-    ],
-    [
-        "Thiruvananthapuram",
-        "Malayalam",
-        "12:30 PM",
-        "22 December 2026",
-        "mal1230.mp3"
     ],
     [
         "Calicut",
@@ -302,20 +631,6 @@
         "Calicut-1230-3.mp3"
     ],
     [
-        "Jammu",
-        "Dogri",
-        "12:25 PM",
-        "22 December 2026",
-        "jam-u-1225.mp3"
-    ],
-    [
-        "Guwahati",
-        "Assamese",
-        "12:05 PM",
-        "22 December 2026",
-        "Assamese-Audio-1205-Hrs.mp3"
-    ],
-    [
         "Dharwad",
         "Kannada",
         "12:00 PM",
@@ -323,46 +638,11 @@
         "dwd1200rev.mp3"
     ],
     [
-        "Raipur",
-        "Hindi",
-        "11:55 AM",
-        "22 December 2026",
-        "Raipur-1155.mp3"
-    ],
-    [
-        "Shimla",
-        "Hindi",
-        "11:00 AM",
-        "22 December 2026",
-        "shimlaa1100.mp3"
-    ],
-    [
-        "Jammu",
-        "Gojri",
-        "10:15 AM",
-        "22 December 2026",
-        "jammu-gojri1015-1.mp3"
-    ],
-    [
-        "Leh",
-        "Ladakhi",
-        "9:05 AM",
-        "22 December 2026",
-        "leh0905.mp3"
-    ],
-    [
         "C S Nagar",
         "Urdu",
         "9:00 AM",
         "22 December 2026",
         "Chhatrapati-Sambhajinagar-9-2.mp3"
-    ],
-    [
-        "Patna",
-        "Hindi",
-        "8:47 AM",
-        "22 December 2026",
-        "patna0847.mp3"
     ],
     [
         "Shillong",
@@ -379,139 +659,6 @@
         "khasi-745-4.mp3"
     ],
     [
-        "Agartala",
-        "Kokborok",
-        "7:40 AM",
-        "22 December 2026",
-        "kok-740-1.mp3"
-    ],
-    [
-        "Bhuj",
-        "Gujarati",
-        "7:40 AM",
-        "22 December 2026",
-        "bhuj-4.mp3"
-    ],
-    [
-        "Agartala",
-        "Bengali",
-        "7:35 AM",
-        "22 December 2026",
-        "agar-735.mp3"
-    ],
-    [
-        "Silchar",
-        "Bengali",
-        "7:35 AM",
-        "22 December 2026",
-        "sil-2.mp3"
-    ],
-    [
-        "Imphal",
-        "Manipuri",
-        "7:30 AM",
-        "22 December 2026",
-        "imp-730-3.mp3"
-    ],
-    [
-        "Kohima",
-        "English",
-        "7:30 AM",
-        "22 December 2026",
-        "RNU-Kohima-Bulletin-Morning-Audio-English-News-0730-2.mp3"
-    ],
-    [
-        "Aizawl",
-        "Mizo",
-        "7:30 AM",
-        "22 December 2026",
-        "aiz-2.mp3"
-    ],
-    [
-        "panaji",
-        "Konkani",
-        "7:25 AM",
-        "22 December 2026",
-        "panaji-regional-77.mp3"
-    ],
-    [
-        "Kohima",
-        "Nagamese",
-        "7:25 AM",
-        "22 December 2026",
-        "RNU-Kohima-Bulletin-Morning-Audio-Nagamese-NEws-0725-hr.mp3"
-    ],
-    [
-        "Kurseong",
-        "Nepali",
-        "7:25 AM",
-        "22 December 2026",
-        "KURSEONG-7-2.mp3"
-    ],
-    [
-        "Gorakhpur",
-        "Hindi",
-        "7:20 AM",
-        "22 December 2026",
-        "gor-720-5.mp3"
-    ],
-    [
-        "Pune",
-        "Marathi",
-        "7:10 AM",
-        "22 December 2026",
-        "Pune-7-1.mp3"
-    ],
-    [
-        "Sri Vijaya Puram",
-        "Hindi",
-        "7:05 AM",
-        "22 December 2026",
-        "sri-vij-1.mp3"
-    ],
-    [
-        "Cuttack",
-        "Odia",
-        "7:05 AM",
-        "22 December 2026",
-        "cuttcak-1.mp3"
-    ],
-    [
-        "Sambalpur",
-        "Sambalpuri",
-        "6:47 AM",
-        "22 December 2026",
-        "sambhal-647-2.mp3"
-    ],
-    [
-        "Chennai",
-        "Tamil",
-        "6:45 AM",
-        "22 December 2026",
-        "chennai-645-4.mp3"
-    ],
-    [
-        "Itanagar",
-        "English",
-        "7:50 PM",
-        "21 December 2026",
-        "ita-eng-ad-1950-1.mp3"
-    ],
-    [
-        "Itanagar",
-        "Hindi",
-        "7:45 PM",
-        "21 December 2026",
-        "it-ahin-aud-1945-1.mp3"
-    ],
-    [
-        "Dehradun",
-        "Kumauni",
-        "7:30 PM",
-        "21 December 2026",
-        "kaumani-.mp3"
-    ],
-    [
         "Lucknow",
         "Hindi",
         "7:20 PM",
@@ -519,158 +666,11 @@
         "luck-ahd-109220.mp3"
     ],
     [
-        "Mumbai",
-        "Marathi",
-        "7:00 PM",
-        "21 December 2026",
-        "mum-uad-19000.mp3"
-    ],
-    [
-        "Gangtok",
-        "Bhutia",
-        "6:50 PM",
-        "21 December 2026",
-        "Bhutia-7.mp3"
-    ],
-    [
         "Dehradun",
         "Garhwali",
         "6:50 PM",
         "21 December 2026",
         "Garhwali.mp3"
-    ],
-    [
-        "Jaipur",
-        "Rajasthani",
-        "6:45 PM",
-        "21 December 2026",
-        "ja-raje-yad-1845.mp3"
-    ],
-    [
-        "Gangtok",
-        "Lepcha",
-        "6:45 PM",
-        "21 December 2026",
-        "Lepcha-12.mp3"
-    ],
-    [
-        "Shillong",
-        "Jaintia",
-        "6:40 PM",
-        "21 December 2026",
-        "JAINTIA-8.mp3"
-    ],
-    [
-        "Gangtok",
-        "Nepali",
-        "6:40 PM",
-        "21 December 2026",
-        "Kurseong-3.mp3"
-    ],
-    [
-        "Patna",
-        "Maithili",
-        "6:25 PM",
-        "21 December 2026",
-        "Maithili-1.mp3"
-    ],
-    [
-        "Ahmedabad",
-        "Sindhi",
-        "6:15 PM",
-        "21 December 2026",
-        "sindhii-2.mp3"
-    ],
-    [
-        "Raipur",
-        "Chhattisgarh",
-        "6:10 PM",
-        "21 December 2026",
-        "Chhattisgarh-1.mp3"
-    ],
-    [
-        "Visakhapatnam",
-        "Telugu",
-        "6:10 PM",
-        "21 December 2026",
-        "vishkhapatna.mp3"
-    ],
-    [
-        "Pudducherry",
-        "Tamil",
-        "6:10 PM",
-        "21 December 2026",
-        "pudu-aytd-1810.mp3"
-    ],
-    [
-        "Nagpur",
-        "Marathi",
-        "6:05 PM",
-        "21 December 2026",
-        "nagpur-5.mp3"
-    ],
-    [
-        "Shillong",
-        "Garo",
-        "6:05 PM",
-        "21 December 2026",
-        "GARO-7.mp3"
-    ],
-    [
-        "Dibrugarh",
-        "Assamese",
-        "6:00 PM",
-        "21 December 2026",
-        "assamesese.mp3"
-    ],
-    [
-        "Gorakhpur",
-        "Bhojpuri",
-        "6:00 PM",
-        "21 December 2026",
-        "Gorakh-Bhoj-5.mp3"
-    ],
-    [
-        "Hyderabad",
-        "Urdu",
-        "5:50 PM",
-        "21 December 2026",
-        "URDU-1.mp3"
-    ],
-    [
-        "Srinagar",
-        "Gojri",
-        "5:50 PM",
-        "21 December 2026",
-        "GOJRI-1750-7.mp3"
-    ],
-    [
-        "Guwahati",
-        "Bodo",
-        "4:30 PM",
-        "21 December 2026",
-        "bodo-6.mp3"
-    ],
-    [
-        "Srinagar",
-        "Pahari",
-        "4:20 PM",
-        "21 December 2026",
-        "PAHARI-4.mp3"
-    ],
-    [
-        "Guwahati",
-        "Karbi",
-        "3:45 PM",
-        "21 December 2026",
-        "Karbi-8.mp3"
-    ],
-    [
-        "Guwahati",
-        "Nepali",
-        "3:15 PM",
-        "21 December 2026",
-        "Nepai.mp3"
     ]
 ];;
 
