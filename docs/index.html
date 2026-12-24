@@ -161,7 +161,7 @@ background:rgba(11,19,34,.97);border-bottom:1px solid var(--border);position:sti
         </a>
       </div>
     </div>
-    <div class="cs-note" id="cNote">India vs Sri Lanka · 1st T20I · Today, 7 PM</div>
+    <div class="cs-note" id="cNote">India vs Sri Lanka · 2nd T20I · 24 Dec, 7 PM</div>
     <div class="cs-teams-wrapper">
       <div class="cs-team-line">
         <div class="cs-team-left">
@@ -380,10 +380,10 @@ if (sForm) {
 // MANUAL MATCH DATA (Automatically switches to API once match start time is reached)
 const MANUAL_CRICKET_MATCH = {
   enabled: true,
-  startTimeMs: Date.UTC(2026, 11, 22, 13, 30, 0), // 22 Dec 2026, 7:00 PM IST (13:30 UTC)
+  startTimeMs: Date.UTC(2026, 11, 24, 13, 30, 0), // 24 Dec 2026, 7:00 PM IST (13:30 UTC)
   statusType: "upcoming", // "live" | "stumps" | "break" | "completed" | "upcoming"
   statusText: "UPCOMING",
-  note: "India vs Sri Lanka · 1st T20I · Today, 7 PM",
+  note: "India vs Sri Lanka · 2nd T20I · 24 Dec, 7 PM",
   teamA: { name: "India", score: "Yet to bat" },
   teamB: { name: "Sri Lanka", score: "Yet to bat" }
 };
@@ -393,8 +393,8 @@ function isMatchTimeReached() {
   return Date.now() >= MANUAL_CRICKET_MATCH.startTimeMs;
 }
 
-// CRICKET SCORE ENGINE — India vs Sri Lanka, 1st T20I, Today, 7 PM
-const CRICKET_API = "https://bdcr.aminurmarch.workers.dev/?id=96257";
+// CRICKET SCORE ENGINE — India vs Sri Lanka, 2nd T20I, 24 Dec, 7 PM
+const CRICKET_API = "https://bdcr.aminurmarch.workers.dev/?id=96258";
 
 function formatTeamScore(score) {
   if (!score || typeof score !== "object") return "Yet to bat";
@@ -490,7 +490,7 @@ function applyManualMatchData() {
     nameB: m.teamB?.name || "Sri Lanka",
     scoreA: m.teamA?.score || "Yet to bat",
     scoreB: m.teamB?.score || "Yet to bat",
-    note: m.note || "India vs Sri Lanka · 1st T20I · Today, 7 PM",
+    note: m.note || "India vs Sri Lanka · 2nd T20I · 24 Dec, 7 PM",
     statusType: m.statusType || "upcoming",
     statusText: m.statusText || "UPCOMING"
   });
@@ -605,7 +605,7 @@ async function fetchMatchScore() {
     );
 
     const rawNote = d.announcement1 || d.status_note || d.status_str || "";
-    const defaultSchedule = "India vs Sri Lanka · 1st T20I · Today, 7 PM";
+    const defaultSchedule = "India vs Sri Lanka · 2nd T20I · 24 Dec, 7 PM";
 
     let noteText;
     if (!isLive && !isEnd) {
